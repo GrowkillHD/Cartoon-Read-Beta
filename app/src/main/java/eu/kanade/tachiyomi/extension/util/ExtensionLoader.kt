@@ -70,6 +70,22 @@ internal object ExtensionLoader {
             ?: versionName.substringBeforeLast('.').toDoubleOrNull()
     }
 
+    internal fun resolveContentWarning(
+        hasContentWarningMetadata: Boolean,
+        contentWarningValue: Int,
+        legacyNsfwValue: Int,
+    ): ContentWarning {
+        return when {
+            hasContentWarningMetadata -> when (contentWarningValue) {
+                1 -> ContentWarning.MIXED
+                2 -> ContentWarning.NSFW
+                else -> ContentWarning.SAFE
+            }
+            legacyNsfwValue == 1 -> ContentWarning.NSFW
+            else -> ContentWarning.SAFE
+        }
+    }
+
     private fun getPrivateExtensionDir(context: Context) = File(context.filesDir, "exts")
 
     fun installPrivateExtensionFile(context: Context, file: File, extension: PackageInfo) {
@@ -323,15 +339,11 @@ internal object ExtensionLoader {
         val versionCode = PackageInfoCompat.getLongVersionCode(pkgInfo)
         val signatures = getSignatures(pkgInfo).orEmpty()
         val store = stores.firstOrNull { it.signingKey in signatures }
-        val contentWarning = when (metaData?.getInt(METADATA_CONTENT_WARNING)) {
-            1 -> ContentWarning.MIXED
-            2 -> ContentWarning.NSFW
-            else -> if (metaData?.getInt(METADATA_LEGACY_NSFW) == 1) {
-                ContentWarning.NSFW
-            } else {
-                ContentWarning.SAFE
-            }
-        }
+        val contentWarning = resolveContentWarning(
+            hasContentWarningMetadata = metaData?.containsKey(METADATA_CONTENT_WARNING) == true,
+            contentWarningValue = metaData?.getInt(METADATA_CONTENT_WARNING) ?: 0,
+            legacyNsfwValue = metaData?.getInt(METADATA_LEGACY_NSFW) ?: 0,
+        )
 
         fun notLoaded(
             reason: Extension.NotLoaded.Reason,
