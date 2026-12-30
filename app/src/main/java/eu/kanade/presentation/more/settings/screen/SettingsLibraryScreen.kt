@@ -147,6 +147,7 @@ data object SettingsLibraryScreen : SearchableSettings {
                     preference = autoUpdateIntervalPref,
                     entries = mapOf(
                         0 to stringResource(MR.strings.update_never),
+                        LibraryPreferences.AUTO_UPDATE_ON_APP_OPEN to stringResource(MR.strings.update_on_app_open),
                         12 to stringResource(MR.strings.update_12hour),
                         24 to stringResource(MR.strings.update_24hour),
                         48 to stringResource(MR.strings.update_48hour),
@@ -168,7 +169,7 @@ data object SettingsLibraryScreen : SearchableSettings {
                     ),
                     title = stringResource(MR.strings.pref_library_update_restriction),
                     subtitle = stringResource(MR.strings.restrictions),
-                    visible = autoUpdateInterval > 0,
+                    visible = autoUpdateInterval != 0,
                     onValueChanged = {
                         // Post to event looper to allow the preference to be updated.
                         ContextCompat.getMainExecutor(context).execute {
