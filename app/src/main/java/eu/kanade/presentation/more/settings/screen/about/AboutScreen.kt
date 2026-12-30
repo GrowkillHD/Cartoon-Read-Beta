@@ -138,6 +138,7 @@ fun AboutScreen() {
                 TextPreferenceWidget(
                     title = stringResource(MR.strings.about_creator),
                     subtitle = CREATOR_NAME,
+                    onPreferenceClick = { uriHandler.openUri("https://github.com/GrowkillHD") },
                 )
             }
 
