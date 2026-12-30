@@ -43,19 +43,29 @@ android {
     }
 
 
+    signingConfigs {
+        create("betaRelease") {
+            storeFile = file("beta-release.p12")
+            storeType = "PKCS12"
+            storePassword = providers.environmentVariable("BETA_KEYSTORE_PASSWORD").orNull ?: ""
+            keyAlias = providers.environmentVariable("BETA_KEY_ALIAS").orNull ?: ""
+            keyPassword = providers.environmentVariable("BETA_KEY_PASSWORD").orNull ?: ""
+        }
+    }
+
     buildTypes {
         val debug = getByName("debug") {
             applicationIdSuffix = ".dev"
             isPseudoLocalesEnabled = true
         }
         val release = getByName("release") {
-            applicationIdSuffix = ".beta"
+            applicationIdSuffix = ".beta2"
             versionNameSuffix = "-beta"
 
             isMinifyEnabled = true
             isShrinkResources = true
 
-            signingConfig = debug.signingConfig
+            signingConfig = signingConfigs.getByName("betaRelease")
 
             isProfileable = true
 
