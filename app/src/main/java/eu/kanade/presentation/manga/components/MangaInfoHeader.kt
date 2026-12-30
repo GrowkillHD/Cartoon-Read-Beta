@@ -83,6 +83,7 @@ import mihon.app.di.appGraph
 import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.rounded.AttachMoney
 import mihon.icons.materialsymbols.rounded.Block
+import mihon.icons.materialsymbols.rounded.Bookmark
 import mihon.icons.materialsymbols.rounded.Check
 import mihon.icons.materialsymbols.rounded.Close
 import mihon.icons.materialsymbols.rounded.DoneAll
@@ -386,6 +387,7 @@ private fun MangaAndSourceTitlesLarge(
             status = manga.status,
             rating = manga.rating,
             views = manga.stats.views,
+            followers = manga.stats.followers,
             source = source,
             sourceName = sourceName,
             isStubSource = isStubSource,
@@ -433,6 +435,7 @@ private fun MangaAndSourceTitlesSmall(
                 status = manga.status,
                 rating = manga.rating,
                 views = manga.stats.views,
+            followers = manga.stats.followers,
                 source = source,
                 sourceName = sourceName,
                 isStubSource = isStubSource,
@@ -450,6 +453,7 @@ private fun ColumnScope.MangaContentInfo(
     status: MangaStatus,
     rating: MangaRating?,
     views: Long?,
+    followers: Long?,
     source: Source,
     sourceName: String,
     isStubSource: Boolean,
@@ -544,6 +548,15 @@ private fun ColumnScope.MangaContentInfo(
         icon = MaterialSymbols.Rounded.Visibility,
         description = stringResource(MR.strings.manga_readers),
         record = views?.let {
+            CompactDecimalFormat
+                .getInstance(LocalLocale.current.platformLocale, CompactDecimalFormat.CompactStyle.SHORT)
+                .format(it)
+        },
+    )
+    SourceRecordRow(
+        icon = MaterialSymbols.Rounded.Bookmark,
+        description = stringResource(MR.strings.manga_bookmarks),
+        record = followers?.let {
             CompactDecimalFormat
                 .getInstance(LocalLocale.current.platformLocale, CompactDecimalFormat.CompactStyle.SHORT)
                 .format(it)
@@ -793,7 +806,7 @@ private fun RowScope.MangaActionButton(
     }
 }
 
-/** A rating or reader count as the source reports it, which not every source does. */
+/** A rating, reader, or bookmark count as the source reports it, which not every source does. */
 @Composable
 private fun SourceRecordRow(
     icon: ImageVector,
