@@ -19,7 +19,6 @@ import androidx.compose.runtime.NonRestartableComposable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
@@ -27,6 +26,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -102,8 +102,11 @@ private fun Modifier.surface(
     .shadow(shadowElevation, shape, clip = false)
     .then(if (border != null) Modifier.border(border, shape) else Modifier)
     .then(
-        if (backgroundBrush != null) Modifier.background(brush = backgroundBrush, shape = shape)
-        else Modifier.background(color = backgroundColor, shape = shape),
+        if (backgroundBrush != null) {
+            Modifier.background(brush = backgroundBrush, shape = shape)
+        } else {
+            Modifier.background(color = backgroundColor, shape = shape)
+        },
     )
     .clip(shape)
 

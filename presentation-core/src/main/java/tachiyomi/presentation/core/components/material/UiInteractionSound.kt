@@ -14,7 +14,9 @@ val LocalUiInteractionSoundsEnabled = androidx.compose.runtime.compositionLocalO
  */
 object UiInteractionSoundPlayer {
     @Volatile private var pool: SoundPool? = null
+
     @Volatile private var soundId: Int = 0
+
     @Volatile private var loaded = false
     private var streamId: Int = 0
 
