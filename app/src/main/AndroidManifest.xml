@@ -116,6 +116,11 @@
         </activity>
 
         <activity
+            android:name=".ui.main.StartupSplashActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Tachiyomi" />
+
+        <activity
             android:name=".crash.CrashActivity"
             android:exported="false"
             android:process=":error_handler" />
