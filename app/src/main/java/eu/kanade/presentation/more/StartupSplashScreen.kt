@@ -67,7 +67,7 @@ fun StartupSplashScreen(onFinished: () -> Unit) {
                 contentDescription = null,
                 contentScale = ContentScale.Fit,
                 modifier = Modifier
-                    .size(300.dp)
+                    .size(96.dp)
                     .graphicsLayer {
                         alpha = fade.value
                         translationY = (bob - 0.5f) * -6f
