@@ -36,6 +36,10 @@ object UiInteractionSoundPlayer {
         soundId = soundPool.load(context.applicationContext, R.raw.ui_tap, 1)
     }
 
+    fun preload(context: Context) {
+        ensureLoaded(context)
+    }
+
     @Synchronized
     fun play(context: Context) {
         ensureLoaded(context)
