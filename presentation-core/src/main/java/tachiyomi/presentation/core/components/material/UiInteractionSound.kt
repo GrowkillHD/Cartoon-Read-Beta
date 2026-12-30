@@ -82,7 +82,6 @@ object UiInteractionSoundPlayer {
     }
 }
 
-
 /** Adds the user's tap sound to clickable Material components outside the custom Surface. */
 @Composable
 fun uiInteractionSoundClick(onClick: () -> Unit): () -> Unit {
