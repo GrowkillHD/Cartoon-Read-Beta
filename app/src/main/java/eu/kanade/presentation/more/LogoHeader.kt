@@ -35,7 +35,7 @@ fun LogoHeader(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Image(
-                painter = painterResource(R.drawable.ic_cartoonread_mascot),
+                painter = painterResource(R.drawable.cartoonread_mascot),
                 contentDescription = null,
                 modifier = Modifier.size(128.dp),
             )

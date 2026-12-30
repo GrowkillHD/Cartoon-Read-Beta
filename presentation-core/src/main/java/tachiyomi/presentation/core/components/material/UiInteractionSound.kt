@@ -3,6 +3,8 @@ package tachiyomi.presentation.core.components.material
 import android.content.Context
 import android.media.AudioAttributes
 import android.media.SoundPool
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalContext
 import tachiyomi.presentation.core.R
 
 /** Enables short acknowledgement sounds for clickable Material surfaces. */
@@ -18,6 +20,7 @@ object UiInteractionSoundPlayer {
     @Volatile private var soundId: Int = 0
 
     @Volatile private var loaded = false
+    @Volatile private var pendingPlay = false
     private var streamId: Int = 0
 
     @Synchronized
@@ -32,8 +35,17 @@ object UiInteractionSoundPlayer {
             .setMaxStreams(1)
             .build()
         pool = soundPool
-        soundPool.setOnLoadCompleteListener { _, sampleId, status ->
-            if (sampleId == soundId) loaded = status == 0
+        soundPool.setOnLoadCompleteListener { callbackPool, sampleId, status ->
+            synchronized(this) {
+                // The load callback can race with load() returning its sample ID.
+                if (pool === callbackPool && (soundId == 0 || sampleId == soundId)) {
+                    loaded = status == 0
+                    if (loaded && pendingPlay) {
+                        pendingPlay = false
+                        playLoaded(callbackPool, sampleId)
+                    }
+                }
+            }
         }
         soundId = soundPool.load(context.applicationContext, R.raw.ui_tap, 1)
     }
@@ -46,9 +58,17 @@ object UiInteractionSoundPlayer {
     fun play(context: Context) {
         ensureLoaded(context)
         val soundPool = pool ?: return
-        if (!loaded) return
+        if (!loaded) {
+            // Keep the first tap instead of silently dropping it while the WAV loads.
+            pendingPlay = true
+            return
+        }
+        playLoaded(soundPool, soundId)
+    }
+
+    private fun playLoaded(soundPool: SoundPool, sampleId: Int) {
         if (streamId != 0) soundPool.stop(streamId)
-        streamId = soundPool.play(soundId, 0.38f, 0.38f, 1, 0, 1f)
+        streamId = soundPool.play(sampleId, 0.55f, 0.55f, 1, 0, 1f)
     }
 
     @Synchronized
@@ -58,5 +78,18 @@ object UiInteractionSoundPlayer {
         soundId = 0
         streamId = 0
         loaded = false
+        pendingPlay = false
+    }
+}
+
+
+/** Adds the user's tap sound to clickable Material components outside the custom Surface. */
+@Composable
+fun uiInteractionSoundClick(onClick: () -> Unit): () -> Unit {
+    val context = LocalContext.current
+    val soundsEnabled = LocalUiInteractionSoundsEnabled.current
+    return {
+        if (soundsEnabled) UiInteractionSoundPlayer.play(context)
+        onClick()
     }
 }

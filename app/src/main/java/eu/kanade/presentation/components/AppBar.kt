@@ -60,6 +60,7 @@ import mihon.icons.materialsymbols.rounded.Close
 import mihon.icons.materialsymbols.rounded.MoreVert
 import mihon.icons.materialsymbols.rounded.Search
 import tachiyomi.i18n.MR
+import tachiyomi.presentation.core.components.material.uiInteractionSoundClick
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.util.clearFocusOnSoftKeyboardHide
 import tachiyomi.presentation.core.util.runOnEnterKeyPressed
@@ -139,7 +140,7 @@ fun AppBar(
         TopAppBar(
             navigationIcon = {
                 if (isActionMode) {
-                    IconButton(onClick = onCancelActionMode) {
+                    IconButton(onClick = uiInteractionSoundClick(onCancelActionMode)) {
                         Icon(
                             imageVector = MaterialSymbols.Rounded.Close,
                             contentDescription = stringResource(MR.strings.action_cancel),
@@ -147,7 +148,7 @@ fun AppBar(
                     }
                 } else {
                     navigateUp?.let {
-                        IconButton(onClick = it) {
+                        IconButton(onClick = uiInteractionSoundClick(it)) {
                             UpIcon(navigationIcon = navigationIcon)
                         }
                     }
@@ -211,7 +212,7 @@ fun AppBarActions(
             focusable = false,
         ) {
             IconButton(
-                onClick = it.onClick,
+                onClick = uiInteractionSoundClick(it.onClick),
                 enabled = it.enabled,
             ) {
                 Icon(
@@ -236,7 +237,7 @@ fun AppBarActions(
             focusable = false,
         ) {
             IconButton(
-                onClick = { showMenu = !showMenu },
+                onClick = uiInteractionSoundClick { showMenu = !showMenu },
             ) {
                 Icon(
                     MaterialSymbols.Rounded.MoreVert,
@@ -251,7 +252,7 @@ fun AppBarActions(
         ) {
             overflowActions.forEach {
                 DropdownMenuItem(
-                    onClick = {
+                    onClick = uiInteractionSoundClick {
                         it.onClick()
                         showMenu = false
                     },
@@ -380,7 +381,7 @@ fun SearchToolbar(
                         focusable = false,
                     ) {
                         IconButton(
-                            onClick = onClick,
+                            onClick = uiInteractionSoundClick(onClick),
                         ) {
                             Icon(
                                 MaterialSymbols.Rounded.Search,
@@ -400,7 +401,7 @@ fun SearchToolbar(
                         focusable = false,
                     ) {
                         IconButton(
-                            onClick = {
+                            onClick = uiInteractionSoundClick {
                                 searchFieldState.clearText()
                                 onClick()
                                 focusRequester.requestFocus()
