@@ -66,11 +66,18 @@ jobs:
           version_name=$(grep -m1 -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
           version_code=$(grep -m1 -oP 'versionCode = \K[0-9]+' app/build.gradle.kts)
           version="${version_name}-beta"
+          sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          apksigner_path=$(find "$sdk_root/build-tools" -type f -name apksigner -print | sort -V | tail -n 1)
+          if [ -z "$apksigner_path" ]; then
+            echo "::error::Could not find apksigner under $sdk_root/build-tools"
+            exit 1
+          fi
+          chmod +x "$apksigner_path"
           mkdir -p dist
           for abi in arm64-v8a armeabi-v7a universal; do
             source="app/build/outputs/apk/release/app-${abi}-release.apk"
             test -s "$source"
-            apksigner verify --verbose --print-certs "$source"
+            "$apksigner_path" verify --verbose --print-certs "$source"
             cp "$source" "dist/CartoonRead-Beta2-${version}-${abi}.apk"
           done
           echo "Verified signed APKs for version ${version} (code ${version_code})."
