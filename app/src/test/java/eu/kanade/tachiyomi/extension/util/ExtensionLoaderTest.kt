@@ -1,6 +1,7 @@
 package eu.kanade.tachiyomi.extension.util
 
 import io.kotest.matchers.shouldBe
+import mihon.domain.extension.model.ContentWarning
 import org.junit.jupiter.api.Test
 
 class ExtensionLoaderTest {
@@ -28,4 +29,40 @@ class ExtensionLoaderTest {
         version shouldBe 1.7
         ExtensionLoader.SUPPORTED_LIB_VERSIONS.contains(version) shouldBe false
     }
+    @Test
+    fun `prefers the modern content warning metadata when it is present`() {
+        ExtensionLoader.resolveContentWarning(
+            hasContentWarningMetadata = true,
+            contentWarningValue = 0,
+            legacyNsfwValue = 1,
+        ) shouldBe ContentWarning.SAFE
+
+        ExtensionLoader.resolveContentWarning(
+            hasContentWarningMetadata = true,
+            contentWarningValue = 1,
+            legacyNsfwValue = 0,
+        ) shouldBe ContentWarning.MIXED
+
+        ExtensionLoader.resolveContentWarning(
+            hasContentWarningMetadata = true,
+            contentWarningValue = 2,
+            legacyNsfwValue = 0,
+        ) shouldBe ContentWarning.NSFW
+    }
+
+    @Test
+    fun `uses legacy nsfw metadata only when modern metadata is absent`() {
+        ExtensionLoader.resolveContentWarning(
+            hasContentWarningMetadata = false,
+            contentWarningValue = 0,
+            legacyNsfwValue = 1,
+        ) shouldBe ContentWarning.NSFW
+
+        ExtensionLoader.resolveContentWarning(
+            hasContentWarningMetadata = false,
+            contentWarningValue = 0,
+            legacyNsfwValue = 0,
+        ) shouldBe ContentWarning.SAFE
+    }
+
 }
