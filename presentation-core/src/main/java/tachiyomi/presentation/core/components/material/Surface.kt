@@ -21,6 +21,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
@@ -49,9 +50,11 @@ fun Surface(
     shadowElevation: Dp = 0.dp,
     border: BorderStroke? = null,
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
+    backgroundBrush: Brush? = null,
     content: @Composable () -> Unit,
 ) {
     val absoluteElevation = LocalAbsoluteTonalElevation.current + tonalElevation
+    val interactionSoundsEnabled = LocalUiInteractionSoundsEnabled.current
     CompositionLocalProvider(
         LocalContentColor provides contentColor,
         LocalAbsoluteTonalElevation provides absoluteElevation,
@@ -65,6 +68,7 @@ fun Surface(
                         color = color,
                         elevation = absoluteElevation,
                     ),
+                    backgroundBrush = backgroundBrush,
                     border = border,
                     shadowElevation = shadowElevation,
                 )
@@ -74,7 +78,10 @@ fun Surface(
                     enabled = enabled,
                     role = Role.Button,
                     onLongClick = onLongClick,
-                    onClick = onClick,
+                    onClick = {
+                        if (enabled && interactionSoundsEnabled) UiInteractionSoundPlayer.play()
+                        onClick()
+                    },
                 ),
             propagateMinConstraints = true,
         ) {
@@ -86,12 +93,16 @@ fun Surface(
 private fun Modifier.surface(
     shape: Shape,
     backgroundColor: Color,
+    backgroundBrush: Brush?,
     border: BorderStroke?,
     shadowElevation: Dp,
 ) = this
     .shadow(shadowElevation, shape, clip = false)
     .then(if (border != null) Modifier.border(border, shape) else Modifier)
-    .background(color = backgroundColor, shape = shape)
+    .then(
+        if (backgroundBrush != null) Modifier.background(brush = backgroundBrush, shape = shape)
+        else Modifier.background(color = backgroundColor, shape = shape),
+    )
     .clip(shape)
 
 @Composable
