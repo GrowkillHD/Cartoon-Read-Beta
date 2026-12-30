@@ -32,8 +32,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import eu.kanade.presentation.more.settings.LocalPreferenceHighlighted
 import eu.kanade.presentation.more.settings.LocalPreferenceMinHeight
-import tachiyomi.presentation.core.components.material.uiInteractionSoundClick
 import kotlinx.coroutines.delay
+import tachiyomi.presentation.core.components.material.uiInteractionSoundClick
 import kotlin.time.Duration.Companion.seconds
 
 @Composable
