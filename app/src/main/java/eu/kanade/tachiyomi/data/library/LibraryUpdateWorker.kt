@@ -429,6 +429,7 @@ class LibraryUpdateWorker(private val context: Context, workerParams: WorkerPara
     companion object {
         private const val TAG = "LibraryUpdate"
         private const val WORK_NAME_AUTO = "LibraryUpdate-auto"
+        private const val WORK_NAME_AUTO_OPEN = "LibraryUpdate-auto-open"
         private const val WORK_NAME_MANUAL = "LibraryUpdate-manual"
 
         private const val ERROR_LOG_HELP_URL = "https://mihon.app/docs/guides/troubleshooting/"
@@ -490,6 +491,48 @@ class LibraryUpdateWorker(private val context: Context, workerParams: WorkerPara
             } else {
                 context.workManager.cancelUniqueWork(WORK_NAME_AUTO)
             }
+        }
+
+        /**
+         * Enqueue one library refresh for this app launch. Unique KEEP work prevents duplicate
+         * refreshes while the app remains open or if Android recreates the launch activity.
+         */
+        fun startOnAppOpen(context: Context) {
+            val preferences = context.appGraph.libraryPreferences
+            if (preferences.autoUpdateInterval.get() != -1) return
+
+            val restrictions = preferences.autoUpdateDeviceRestrictions.get()
+            val networkType = if (DEVICE_NETWORK_NOT_METERED in restrictions) {
+                NetworkType.UNMETERED
+            } else {
+                NetworkType.CONNECTED
+            }
+            val networkRequest = NetworkRequest.Builder().apply {
+                removeCapability(NetworkCapabilities.NET_CAPABILITY_NOT_VPN)
+                if (DEVICE_ONLY_ON_WIFI in restrictions) {
+                    addTransportType(NetworkCapabilities.TRANSPORT_WIFI)
+                }
+                if (DEVICE_NETWORK_NOT_METERED in restrictions) {
+                    addCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)
+                }
+            }.build()
+            val constraints = Constraints.Builder()
+                .setRequiredNetworkRequest(networkRequest, networkType)
+                .setRequiresCharging(DEVICE_CHARGING in restrictions)
+                .setRequiresBatteryNotLow(true)
+                .build()
+            val request = OneTimeWorkRequestBuilder<LibraryUpdateWorker>()
+                .addTag(TAG)
+                .addTag(WORK_NAME_AUTO)
+                .setConstraints(constraints)
+                .setBackoffCriteria(BackoffPolicy.LINEAR, 10, TimeUnit.MINUTES)
+                .build()
+
+            context.workManager.enqueueUniqueWork(
+                WORK_NAME_AUTO_OPEN,
+                ExistingWorkPolicy.KEEP,
+                request,
+            )
         }
 
         suspend fun startNow(
