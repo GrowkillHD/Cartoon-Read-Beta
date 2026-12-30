@@ -38,10 +38,10 @@ fun TachiyomiTheme(
     content: @Composable () -> Unit,
 ) {
     val context = LocalContext.current
-    val uiPreferences = remember { context.appGraph.uiPreferences }
     BaseTachiyomiTheme(
         appTheme = appTheme ?: uiPreferences.appTheme.get(),
         isAmoled = amoled ?: uiPreferences.themeDarkAmoled.get(),
+        uiInteractionSoundsEnabled = uiInteractionSoundsEnabled,
         content = content,
     )
 }
@@ -51,12 +51,13 @@ fun TachiyomiPreviewTheme(
     appTheme: AppTheme = AppTheme.DEFAULT,
     isAmoled: Boolean = false,
     content: @Composable () -> Unit,
-) = BaseTachiyomiTheme(appTheme, isAmoled, content)
+) = BaseTachiyomiTheme(appTheme, isAmoled, uiInteractionSoundsEnabled = true, content)
 
 @Composable
 private fun BaseTachiyomiTheme(
     appTheme: AppTheme,
     isAmoled: Boolean,
+    uiInteractionSoundsEnabled: Boolean,
     content: @Composable () -> Unit,
 ) {
     val context = LocalContext.current
