@@ -19,6 +19,8 @@ enum class AppTheme(val titleRes: StringResource?) {
     YOTSUBA(MR.strings.theme_yotsuba),
     TOKYONIGHT(MR.strings.theme_tokyonight),
     MONOCHROME(MR.strings.theme_monochrome),
+    MIDNIGHT_AURORA(MR.strings.theme_midnight_aurora),
+    SAKURA_BLOOM(MR.strings.theme_sakura_bloom),
 
     // Deprecated
     DARK_BLUE(null),
