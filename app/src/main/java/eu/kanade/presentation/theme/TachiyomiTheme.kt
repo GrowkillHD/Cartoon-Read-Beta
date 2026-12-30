@@ -51,7 +51,7 @@ fun TachiyomiPreviewTheme(
     appTheme: AppTheme = AppTheme.DEFAULT,
     isAmoled: Boolean = false,
     content: @Composable () -> Unit,
-) = BaseTachiyomiTheme(appTheme, isAmoled, uiInteractionSoundsEnabled = true, content)
+) = BaseTachiyomiTheme(appTheme, isAmoled, uiInteractionSoundsEnabled = true, content = content)
 
 @Composable
 private fun BaseTachiyomiTheme(
