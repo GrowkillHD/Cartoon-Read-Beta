@@ -496,7 +496,6 @@ class LibraryUpdateWorker(private val context: Context, workerParams: WorkerPara
             }
         }
 
-
         /**
          * Enqueue one constrained update when the app enters the foreground.
          * WorkManager's active-work query and unique key prevent duplicate updates.
