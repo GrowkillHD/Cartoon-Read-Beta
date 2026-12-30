@@ -173,7 +173,7 @@ data object SettingsLibraryScreen : SearchableSettings {
                     onValueChanged = {
                         // Post to event looper to allow the preference to be updated.
                         ContextCompat.getMainExecutor(context).execute {
-                            LibraryUpdateWorker.setupTask(context)
+                            LibraryUpdateWorker.onDeviceRestrictionsChanged(context)
                         }
                         true
                     },
