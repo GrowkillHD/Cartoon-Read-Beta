@@ -501,6 +501,15 @@ class LibraryUpdateWorker(private val context: Context, workerParams: WorkerPara
          * Enqueue one constrained update when the app enters the foreground.
          * WorkManager's active-work query and unique key prevent duplicate updates.
          */
+        fun onDeviceRestrictionsChanged(context: Context) {
+            val interval = context.appGraph.libraryPreferences.autoUpdateInterval.get()
+            if (interval == LibraryPreferences.AUTO_UPDATE_ON_APP_OPEN) {
+                context.workManager.cancelUniqueWork(WORK_NAME_ON_APP_OPEN)
+            } else {
+                setupTask(context)
+            }
+        }
+
         suspend fun startOnAppOpen(context: Context) {
             val preferences = context.appGraph.libraryPreferences
             if (preferences.autoUpdateInterval.get() != LibraryPreferences.AUTO_UPDATE_ON_APP_OPEN) return
