@@ -29,6 +29,7 @@ class ExtensionLoaderTest {
         version shouldBe 1.7
         ExtensionLoader.SUPPORTED_LIB_VERSIONS.contains(version) shouldBe false
     }
+
     @Test
     fun `prefers the modern content warning metadata when it is present`() {
         ExtensionLoader.resolveContentWarning(
