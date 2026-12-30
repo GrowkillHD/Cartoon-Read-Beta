@@ -72,7 +72,7 @@ jobs:
             echo "::error::Could not find apksigner under $sdk_root/build-tools"
             exit 1
           fi
-          chmod +x "$apksigner_path"
+          test -x "$apksigner_path"
           mkdir -p dist
           for abi in arm64-v8a armeabi-v7a universal; do
             source="app/build/outputs/apk/release/app-${abi}-release.apk"
