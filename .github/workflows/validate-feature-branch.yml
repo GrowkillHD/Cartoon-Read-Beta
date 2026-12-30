@@ -34,5 +34,5 @@ jobs:
           sudo fallocate -l 8G /extra-swap && sudo chmod 600 /extra-swap \
             && sudo mkswap /extra-swap && sudo swapon /extra-swap || true
 
-      - name: Compile debug variants and run unit tests
-        run: ./gradlew assembleDebug testDebugUnitTest
+      - name: Run full project checks
+        run: ./gradlew check
