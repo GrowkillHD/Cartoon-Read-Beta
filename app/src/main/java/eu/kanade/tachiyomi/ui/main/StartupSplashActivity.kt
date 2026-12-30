@@ -1,8 +1,8 @@
 package eu.kanade.tachiyomi.ui.main
 
 import android.content.Intent
-import android.os.Build
 import android.os.Bundle
+import androidx.core.os.BundleCompat
 import eu.kanade.presentation.more.StartupSplashScreen
 import eu.kanade.presentation.theme.TachiyomiTheme
 import eu.kanade.tachiyomi.ui.base.activity.BaseActivity
@@ -24,11 +24,8 @@ class StartupSplashActivity : BaseActivity() {
     }
 
     private fun openMainActivity() {
-        val originalIntent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            intent.getParcelableExtra(EXTRA_ORIGINAL_INTENT, Intent::class.java)
-        } else {
-            @Suppress("DEPRECATION")
-            intent.getParcelableExtra(EXTRA_ORIGINAL_INTENT)
+        val originalIntent = intent.extras?.let {
+            BundleCompat.getParcelable(it, EXTRA_ORIGINAL_INTENT, Intent::class.java)
         }
 
         val launchIntent = originalIntent?.let { Intent(it) } ?: Intent(this, MainActivity::class.java)
@@ -36,7 +33,6 @@ class StartupSplashActivity : BaseActivity() {
         launchIntent.putExtra(MainActivity.EXTRA_STARTUP_SPLASH_COMPLETE, true)
         startActivity(launchIntent)
         finish()
-        overridePendingTransition(0, 0)
     }
 
     companion object {
