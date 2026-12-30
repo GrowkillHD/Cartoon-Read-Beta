@@ -21,7 +21,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
@@ -30,7 +29,7 @@ import tachiyomi.presentation.core.i18n.stringResource
 
 @Composable
 fun StartupSplashScreen(onFinished: () -> Unit) {
-    val transition = rememberInfiniteTransition(label = "startupMascot")
+    val transition = rememberInfiniteTransition(label = "startupBrand")
     val bob by transition.animateFloat(
         initialValue = 0f,
         targetValue = 1f,
@@ -38,7 +37,7 @@ fun StartupSplashScreen(onFinished: () -> Unit) {
             animation = tween(1900, easing = FastOutSlowInEasing),
             repeatMode = RepeatMode.Reverse,
         ),
-        label = "startupMascotBob",
+        label = "startupBrandMotion",
     )
     val fade = remember { Animatable(0f) }
 
@@ -59,7 +58,7 @@ fun StartupSplashScreen(onFinished: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text(
-                text = stringResource(MR.strings.app_name),
+                text = stringResource(MR.strings.startup_splash_brand),
                 style = MaterialTheme.typography.headlineLarge,
                 color = MaterialTheme.colorScheme.primary,
                 textAlign = TextAlign.Center,
