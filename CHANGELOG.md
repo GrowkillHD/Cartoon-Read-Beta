@@ -26,14 +26,12 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 - New readers start in long strip, skip duplicate chapters, split wide pages, load ahead on any network and have tap zones off. Settings you already changed stay as they are
 
 ## [Unreleased]
+### Added
 - Add Midnight Aurora and Sakura Bloom themes with light and dark palettes.
 - Add an Appearance setting for short tap sounds on clickable Material surfaces.
 - Add an app-open option for constrained automatic library updates.
-- Apply a theme-aware translucent tint and three-line title treatment to compact library covers.
 - Add a five-second branded cold-start screen before the existing app unlock flow.
 - Make the existing Creator entry open the GrowkillHD GitHub profile.
-- Retain extension library 1.4/1.6 support and legacy NSFW metadata handling.
-### Added
 - Add experimental high quality reader renderer (Settings → Advanced → Use high quality renderer) with better image scaling, page transition animations, dual page view and display cutout handling ([@wwww-wwww](https://github.com/wwww-wwww)) ([#3388](https://github.com/mihonapp/mihon/pull/3388))
   - Match background and transition page colors to the old reader ([@AntsyLich](https://github.com/AntsyLich)) ([#3765](https://github.com/mihonapp/mihon/pull/3765))
   - Support the Fit width, Fit height and Original size scale types and the zoom start position ([@wwww-wwww](https://github.com/wwww-wwww)) ([#3801](https://github.com/mihonapp/mihon/pull/3801))
@@ -65,6 +63,7 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 - Allow picking the time of start and finish dates on supported trackers ([@AntsyLich](https://github.com/AntsyLich))
 
 ### Changed
+- Make the Creator entry open the GrowkillHD GitHub profile.
 - Use a new decoder for images Android can't decode itself, like AVIF, JPEG XL and HEIF, and support JPEG 2000 images ([@wwww-wwww](https://github.com/wwww-wwww)) ([#3786](https://github.com/mihonapp/mihon/pull/3786))
 - Keep online chapters cached for a day instead of up to a size limit ([@AntsyLich](https://github.com/AntsyLich))
 - Apply the reader's grayscale and inverted colors to pages only, not to transition, loading and error pages ([@AntsyLich](https://github.com/AntsyLich))
@@ -74,6 +73,7 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
   - Fix delay when opening the tracker sheet ([@AntsyLich](https://github.com/AntsyLich))
 
 ### Improved
+- Apply a theme-aware translucent tint and three-line title treatment to compact library covers.
 - Download the page being read first in online chapters ([@wwww-wwww](https://github.com/wwww-wwww), [@AntsyLich](https://github.com/AntsyLich))
 - Load ahead only in the chapter being read so it loads sooner, and download an adjacent chapter's pages only near it ([@AntsyLich](https://github.com/AntsyLich))
 - Scroll smoothly with the mouse wheel in long strip, instead of jumping with each notch ([@AntsyLich](https://github.com/AntsyLich))
