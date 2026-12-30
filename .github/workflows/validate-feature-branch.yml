@@ -1,0 +1,38 @@
+name: Validate Cartoon Read Beta Feature Branch
+
+on:
+  push:
+    branches: [feature/eight-cartoonread-features]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cartoon-read-feature-validation
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up JDK
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          java-version-file: .github/.java-version
+          distribution: temurin
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+
+      - name: Add swap space
+        run: |
+          sudo fallocate -l 8G /extra-swap && sudo chmod 600 /extra-swap \
+            && sudo mkswap /extra-swap && sudo swapon /extra-swap || true
+
+      - name: Compile debug variants and run unit tests
+        run: ./gradlew assembleDebug testDebugUnitTest
