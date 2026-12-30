@@ -26,6 +26,13 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 - New readers start in long strip, skip duplicate chapters, split wide pages, load ahead on any network and have tap zones off. Settings you already changed stay as they are
 
 ## [Unreleased]
+- Add Midnight Aurora and Sakura Bloom themes with light and dark palettes.
+- Add an Appearance setting for short tap sounds on clickable Material surfaces.
+- Add an app-open option for constrained automatic library updates.
+- Apply a theme-aware translucent tint and three-line title treatment to compact library covers.
+- Add a five-second branded cold-start screen before the existing app unlock flow.
+- Make the existing Creator entry open the GrowkillHD GitHub profile.
+- Retain extension library 1.4/1.6 support and legacy NSFW metadata handling.
 ### Added
 - Add experimental high quality reader renderer (Settings → Advanced → Use high quality renderer) with better image scaling, page transition animations, dual page view and display cutout handling ([@wwww-wwww](https://github.com/wwww-wwww)) ([#3388](https://github.com/mihonapp/mihon/pull/3388))
   - Match background and transition page colors to the old reader ([@AntsyLich](https://github.com/AntsyLich)) ([#3765](https://github.com/mihonapp/mihon/pull/3765))
