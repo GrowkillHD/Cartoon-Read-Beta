@@ -100,6 +100,9 @@ fun Button(
     val containerColor = colors.containerColor(enabled).value
     val contentColor = colors.contentColor(enabled).value
     val shadowElevation = elevation?.shadowElevation(enabled, interactionSource)?.value ?: 0.dp
+    val backgroundBrush = rememberAnimatedAccentBrush(
+        enabled = enabled && containerColor == MaterialTheme.colorScheme.primary,
+    )
 
     Surface(
         onClick = onClick,
@@ -109,6 +112,7 @@ fun Button(
         color = containerColor,
         contentColor = contentColor,
         shadowElevation = shadowElevation,
+        backgroundBrush = backgroundBrush,
         border = border,
         interactionSource = interactionSource,
         enabled = enabled,
