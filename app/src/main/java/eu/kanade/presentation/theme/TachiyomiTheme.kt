@@ -26,6 +26,9 @@ import eu.kanade.presentation.theme.colorscheme.TidalWaveColorScheme
 import eu.kanade.presentation.theme.colorscheme.TokyoNightColorScheme
 import eu.kanade.presentation.theme.colorscheme.YinYangColorScheme
 import eu.kanade.presentation.theme.colorscheme.YotsubaColorScheme
+import androidx.compose.runtime.CompositionLocalProvider
+import tachiyomi.presentation.core.sound.LocalUiInteractionSoundEnabled
+import tachiyomi.presentation.core.util.collectAsState
 import mihon.app.di.appGraph
 
 @Composable
@@ -57,20 +60,24 @@ private fun BaseTachiyomiTheme(
     content: @Composable () -> Unit,
 ) {
     val context = LocalContext.current
+    val uiPreferences = remember { context.appGraph.uiPreferences }
+    val uiInteractionSoundsEnabled by uiPreferences.uiInteractionSounds.collectAsState()
     val isDark = isSystemInDarkTheme()
-    MaterialExpressiveTheme(
-        colorScheme = remember(appTheme, isDark, isAmoled) {
-            getThemeColorScheme(
-                context = context,
-                appTheme = appTheme,
-                isDark = isDark,
-                isAmoled = isAmoled,
-            )
-        },
-        shapes = CartoonShapes,
-        typography = CartoonTypography,
-        content = content,
-    )
+    CompositionLocalProvider(LocalUiInteractionSoundEnabled provides uiInteractionSoundsEnabled) {
+        MaterialExpressiveTheme(
+            colorScheme = remember(appTheme, isDark, isAmoled) {
+                getThemeColorScheme(
+                    context = context,
+                    appTheme = appTheme,
+                    isDark = isDark,
+                    isAmoled = isAmoled,
+                )
+            },
+            shapes = CartoonShapes,
+            typography = CartoonTypography,
+            content = content,
+        )
+    }
 }
 
 private fun getThemeColorScheme(
