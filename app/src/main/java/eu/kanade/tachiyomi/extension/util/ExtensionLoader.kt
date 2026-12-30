@@ -62,6 +62,14 @@ internal object ExtensionLoader {
 
     private const val PRIVATE_EXTENSION_EXTENSION = "ext"
 
+    internal fun resolveLibVersion(metadataLibVersion: Float, versionName: String): Double? {
+        return metadataLibVersion
+            .takeUnless { it == 0.0f }
+            ?.toString()
+            ?.toDouble()
+            ?: versionName.substringBeforeLast('.').toDoubleOrNull()
+    }
+
     private fun getPrivateExtensionDir(context: Context) = File(context.filesDir, "exts")
 
     fun installPrivateExtensionFile(context: Context, file: File, extension: PackageInfo) {
@@ -305,9 +313,12 @@ internal object ExtensionLoader {
         val pkgInfo = extensionInfo.packageInfo
         val appInfo = pkgInfo.applicationInfo
         val metaData = appInfo?.metaData
+        val pkgManager = context.packageManager
         val pkgName = pkgInfo.packageName
 
-        val extName = metaData?.getString(METADATA_NAME) ?: pkgName
+        val extName = metaData?.getString(METADATA_NAME)
+            ?: appInfo?.let { pkgManager.getApplicationLabel(it).toString().substringAfter("Tachiyomi: ") }
+            ?: pkgName
         val versionName = pkgInfo.versionName
         val versionCode = PackageInfoCompat.getLongVersionCode(pkgInfo)
         val signatures = getSignatures(pkgInfo).orEmpty()
@@ -315,7 +326,7 @@ internal object ExtensionLoader {
         val contentWarning = when (metaData?.getInt(METADATA_CONTENT_WARNING)) {
             1 -> ContentWarning.MIXED
             2 -> ContentWarning.NSFW
-            else -> if (metaData?.getBoolean(METADATA_LEGACY_NSFW) == true) {
+            else -> if (metaData?.getInt(METADATA_LEGACY_NSFW) == 1) {
                 ContentWarning.NSFW
             } else {
                 ContentWarning.SAFE
@@ -349,10 +360,10 @@ internal object ExtensionLoader {
         }
 
         // Validate lib version
-        val libVersion = metaData.getFloat(METADATA_EXTENSION_LIB)
-            .takeUnless { it == 0.0f }
-            ?.toString()
-            ?.toDouble()
+        val libVersion = resolveLibVersion(
+            metadataLibVersion = metaData.getFloat(METADATA_EXTENSION_LIB),
+            versionName = versionName,
+        )
         if (libVersion == null || libVersion !in SUPPORTED_LIB_VERSIONS) {
             logcat(LogPriority.WARN) {
                 "Lib version is $libVersion, while only version(s) ${SUPPORTED_LIB_VERSIONS.joinToString()} are supported"
