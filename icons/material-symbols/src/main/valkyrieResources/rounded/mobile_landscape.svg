@@ -1,0 +1,5 @@
+<!--
+  Phosphor 'device-mobile' (duotone), turned. Adapted from https://github.com/phosphor-icons/core
+  Copyright (c) 2023 Phosphor Icons, MIT
+-->
+<svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 256 256" width="24"><path d="M200 192H56V64H200Z" opacity="0.2"/><path d="M240 176V80A24 24 90 0 0 216 56H40a24 24 90 0 0 -24 24v96a24 24 90 0 0 24 24H216A24 24 90 0 0 240 176ZM192 72V184H64V72Zm32 8v96a8 8 90 0 1 -8 8h-8V72H216A8 8 90 0 1 224 80Zm-192 96V80a8 8 90 0 1 8 -8h8V184h-8A8 8 90 0 1 32 176Z"/></svg>

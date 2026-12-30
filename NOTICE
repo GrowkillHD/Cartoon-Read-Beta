@@ -1,0 +1,56 @@
+Cartoon Read is a modified version of Mihon (https://github.com/mihonapp/mihon, commit 2c21221, version 0.21.3),
+by the Mihon and Tachiyomi contributors, licensed under the Apache License, Version 2.0.
+
+Files changed, added or removed for Cartoon Read:
+
+  .github/FUNDING.yml (removed)
+  .github/pull_request_template.md (removed)
+  .github/renovate.json5 (removed)
+  .github/workflows/build.yml
+  .github/workflows/release.yml (removed)
+  .github/workflows/update_website.yml (removed)
+  .gitignore
+  .idea/icon.svg
+  CODE_OF_CONDUCT.md (removed)
+  CONTRIBUTING.md (removed)
+  README.md
+  app/build.gradle.kts
+  app/google-services.json (removed)
+  app/src/debug/res/drawable/ic_launcher_background.xml
+  app/src/debug/res/drawable/ic_launcher_foreground.xml
+  app/src/main/java/eu/kanade/domain/ui/UiPreferences.kt
+  app/src/main/java/eu/kanade/domain/ui/model/AppTheme.kt
+  app/src/main/java/eu/kanade/presentation/library/components/CommonMangaItem.kt
+  app/src/main/java/eu/kanade/presentation/manga/components/MangaCover.kt
+  app/src/main/java/eu/kanade/presentation/more/LogoHeader.kt
+  app/src/main/java/eu/kanade/presentation/more/MoreScreen.kt
+  app/src/main/java/eu/kanade/presentation/more/settings/screen/about/AboutScreen.kt
+  app/src/main/java/eu/kanade/presentation/theme/TachiyomiTheme.kt
+  app/src/main/java/eu/kanade/presentation/theme/colorscheme/TachiyomiColorScheme.kt
+  app/src/main/java/eu/kanade/tachiyomi/data/backup/BackupNotifier.kt
+  app/src/main/java/eu/kanade/tachiyomi/data/library/LibraryUpdateNotifier.kt
+  app/src/main/java/eu/kanade/tachiyomi/extension/util/ExtensionInstallService.kt
+  app/src/main/java/eu/kanade/tachiyomi/ui/main/MainActivity.kt
+  app/src/main/java/eu/kanade/tachiyomi/ui/more/MoreTab.kt
+  app/src/main/res/drawable/ic_launcher_background.xml
+  app/src/main/res/drawable/ic_launcher_foreground.xml
+  app/src/main/res/drawable/ic_launcher_monochrome.xml
+  app/src/main/res/drawable/ic_mihon.xml (removed)
+  app/src/main/res/drawable/ic_mihon_splash.xml (removed)
+  app/src/main/res/values-night/colors.xml
+  app/src/main/res/values/colors.xml
+  app/src/main/res/values/themes.xml
+  domain/src/main/java/tachiyomi/domain/library/service/LibraryPreferences.kt
+  gradle.properties
+  i18n/src/commonMain/moko-resources/base/strings.xml
+  presentation-core/src/main/res/values-night/colors_tachiyomi.xml
+  presentation-core/src/main/res/values/colors_tachiyomi.xml
+  NOTICE
+  app/src/main/assets/licenses/ComicRelief-OFL.txt
+  app/src/main/java/eu/kanade/presentation/theme/CartoonStyle.kt
+  app/src/main/res/drawable/ic_cartoon_small.xml
+  app/src/main/res/drawable/ic_cartoon_splash.xml
+  app/src/main/res/drawable/ic_cartoonread_mascot.xml
+  app/src/main/res/font/comic_relief_bold.ttf
+  app/src/main/res/font/comic_relief_regular.ttf
+  fastlane/, .github/assets/, .github/ISSUE_TEMPLATE/ (removed)

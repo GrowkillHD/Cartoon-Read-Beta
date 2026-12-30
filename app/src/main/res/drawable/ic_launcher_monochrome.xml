@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Original Cartoon Read artwork -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:pivotX="54" android:pivotY="54" android:scaleX="0.8" android:scaleY="0.8" android:translateY="-1">
+        <path
+            android:pathData="M54,22C72,22 83,35 82,52C81,62 84,69 86,74L76,72L74,78C60,80 48,80 34,78L32,72L22,74C24,69 27,62 26,52C25,35 36,22 54,22ZM38,52C40,50 44,49 47,46C49,48 52,48 55,47C59,46 62,44 64,43C66,47 69,50 70,52C70,62 64,72 54,72C44,72 38,62 38,52ZM42.9,57a3.6,4.6 0 1,0 7.2,0a3.6,4.6 0 1,0 -7.2,0ZM57.9,57a3.6,4.6 0 1,0 7.2,0a3.6,4.6 0 1,0 -7.2,0ZM50,64C51,69 57,69 58,64Z"
+            android:fillColor="#FFFFFF"
+            android:fillType="evenOdd" />
+        <path
+            android:pathData="M53,23C51.5,16 57,12 66,14.5C60,16 57.5,19 58,23Z"
+            android:fillColor="#FFFFFF" />
+        <path
+            android:pathData="M31,83C40,80.5 48,81.5 53,85L53,95C48,92 40,91 31,93Z"
+            android:fillColor="#FFFFFF" />
+        <path
+            android:pathData="M55,85C60,81.5 68,80.5 77,83L77,93C68,91 60,92 55,95Z"
+            android:fillColor="#FFFFFF" />
+    </group>
+</vector>

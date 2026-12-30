@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cartoon Pop colors, matching TachiyomiColorScheme.kt -->
+<resources>
+    <color name="tachiyomi_primary">#C92A63</color>
+    <color name="tachiyomi_onPrimary">#FFFFFF</color>
+    <color name="tachiyomi_primaryContainer">#FFD9E4</color>
+    <color name="tachiyomi_onPrimaryContainer">#3F001C</color>
+    <color name="tachiyomi_inversePrimary">#FFB1C8</color>
+    <color name="tachiyomi_secondary">#6A3DD9</color>
+    <color name="tachiyomi_onSecondary">#FFFFFF</color>
+    <color name="tachiyomi_secondaryContainer">#FFE08A</color>
+    <color name="tachiyomi_onSecondaryContainer">#2A1840</color>
+    <color name="tachiyomi_tertiary">#007A6E</color>
+    <color name="tachiyomi_onTertiary">#FFFFFF</color>
+    <color name="tachiyomi_tertiaryContainer">#9CF2E4</color>
+    <color name="tachiyomi_onTertiaryContainer">#00201C</color>
+    <color name="tachiyomi_background">#FFF9F0</color>
+    <color name="tachiyomi_onBackground">#231A33</color>
+    <color name="tachiyomi_surface">#FFF9F0</color>
+    <color name="tachiyomi_onSurface">#231A33</color>
+    <color name="tachiyomi_surfaceVariant">#FCEBE6</color>
+    <color name="tachiyomi_onSurfaceVariant">#54455A</color>
+    <color name="tachiyomi_surfaceTint">#C92A63</color>
+    <color name="tachiyomi_inverseSurface">#382E47</color>
+    <color name="tachiyomi_inverseOnSurface">#FBEEFF</color>
+    <color name="tachiyomi_error">#BA1A1A</color>
+    <color name="tachiyomi_onError">#FFFFFF</color>
+    <color name="tachiyomi_errorContainer">#FFDAD6</color>
+    <color name="tachiyomi_onErrorContainer">#410002</color>
+    <color name="tachiyomi_outline">#857287</color>
+    <color name="tachiyomi_outlineVariant">#D9C5D8</color>
+    <color name="tachiyomi_surfaceContainerLowest">#FFFFFF</color>
+    <color name="tachiyomi_surfaceContainerLow">#FFF4EA</color>
+    <color name="tachiyomi_surfaceContainer">#FCEBE6</color>
+    <color name="tachiyomi_surfaceContainerHigh">#F8E5E4</color>
+    <color name="tachiyomi_surfaceContainerHighest">#F3E0E2</color>
+</resources>

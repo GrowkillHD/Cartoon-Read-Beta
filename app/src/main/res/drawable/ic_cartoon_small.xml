@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Original Cartoon Read artwork -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="68"
+    android:viewportHeight="68">
+    <group android:translateX="-20" android:translateY="-12.75">
+    <path
+        android:pathData="M54,22C72,22 83,35 82,52C81,62 84,69 86,74L76,72L74,78C60,80 48,80 34,78L32,72L22,74C24,69 27,62 26,52C25,35 36,22 54,22ZM38,52C40,50 44,49 47,46C49,48 52,48 55,47C59,46 62,44 64,43C66,47 69,50 70,52C70,62 64,72 54,72C44,72 38,62 38,52ZM42.9,57a3.6,4.6 0 1,0 7.2,0a3.6,4.6 0 1,0 -7.2,0ZM57.9,57a3.6,4.6 0 1,0 7.2,0a3.6,4.6 0 1,0 -7.2,0ZM50,64C51,69 57,69 58,64Z"
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd" />
+    <path
+        android:pathData="M53,23C51.5,16 57,12 66,14.5C60,16 57.5,19 58,23Z"
+        android:fillColor="#FFFFFF" />
+    </group>
+</vector>

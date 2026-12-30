@@ -1,0 +1,15 @@
+{
+  "uniqueId": "com.github.loudifier:comic-relief",
+  "name": "Comic Relief",
+  "artifactVersion": "1.2",
+  "description": "The font in Cartoon Read",
+  "website": "https://github.com/loudifier/Comic-Relief",
+  "developers": [
+    {
+      "name": "The Comic Relief Project Authors"
+    }
+  ],
+  "licenses": [
+    "comic-relief-ofl"
+  ]
+}

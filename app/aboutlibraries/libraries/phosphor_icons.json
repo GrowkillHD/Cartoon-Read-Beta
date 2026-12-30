@@ -1,0 +1,15 @@
+{
+  "uniqueId": "com.phosphoricons:core",
+  "name": "Phosphor Icons",
+  "artifactVersion": "2.1",
+  "description": "The icons in Cartoon Read",
+  "website": "https://github.com/phosphor-icons/core",
+  "developers": [
+    {
+      "name": "Phosphor Icons"
+    }
+  ],
+  "licenses": [
+    "phosphor-mit"
+  ]
+}
