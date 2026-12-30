@@ -131,7 +131,8 @@ private fun BoxScope.CoverTextOverlay(
             .background(
                 Brush.verticalGradient(
                     0f to Color.Transparent,
-                    1f to Color(0xAA000000),
+                    0.18f to MaterialTheme.colorScheme.primary.copy(alpha = 0.18f),
+                    1f to MaterialTheme.colorScheme.primary.copy(alpha = 0.78f),
                 ),
             )
             .fillMaxHeight(0.33f)
@@ -148,9 +149,9 @@ private fun BoxScope.CoverTextOverlay(
                 .padding(8.dp),
             title = title,
             style = MaterialTheme.typography.titleSmall.copy(
-                color = Color.White,
+                color = MaterialTheme.colorScheme.onPrimary,
                 shadow = Shadow(
-                    color = Color.Black,
+                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.55f),
                     blurRadius = 4f,
                 ),
             ),
