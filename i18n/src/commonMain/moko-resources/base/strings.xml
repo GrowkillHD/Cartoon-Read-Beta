@@ -252,6 +252,8 @@
     <string name="theme_yotsuba">Yotsuba</string>
     <string name="theme_cartoonpop">Cartoon Pop</string>
     <string name="theme_tidalwave">Tidal Wave</string>
+    <string name="theme_midnight_aurora">Midnight Aurora</string>
+    <string name="theme_sakura_bloom">Sakura Bloom</string>
     <string name="pref_dark_theme_pure_black">Pure black dark mode</string>
     <string name="pref_relative_format">Relative timestamps</string>
     <!-- "Today" instead of "2023-12-31" -->
@@ -267,6 +269,8 @@
     <string name="pref_display_images_description">Render images in manga descriptions</string>
     <string name="pref_gold_favorite_border">Gold favorite border</string>
     <string name="pref_gold_favorite_border_summary">Show a gold cover border on series you added to favorites</string>
+    <string name="pref_ui_interaction_sounds">UI interaction sounds</string>
+    <string name="pref_ui_interaction_sounds_summary">Play a short sound when a button or clickable surface is tapped.</string>
 
     <string name="pref_manage_notifications">Manage notifications</string>
     <string name="pref_app_language">App language</string>
@@ -305,6 +309,7 @@
     <string name="pref_category_library_update">Global update</string>
     <string name="pref_library_update_interval">Automatic updates</string>
     <string name="update_never">Off</string>
+    <string name="update_on_app_open">Every time the app opens</string>
     <string name="update_6hour">Every 6 hours</string>
     <string name="update_12hour">Every 12 hours</string>
     <string name="update_24hour">Daily</string>
