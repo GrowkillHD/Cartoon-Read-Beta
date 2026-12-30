@@ -99,11 +99,11 @@ jobs:
           gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null
           for abi in arm64-v8a armeabi-v7a universal; do
             old_asset="CartoonRead-Beta2-1.1.0-$abi.apk"
-            if gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets \\
+            if gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets \
               --jq ".assets[].name" | grep -Fxq "$old_asset"; then
               gh release delete-asset "$tag" "$old_asset" --yes --repo "$GITHUB_REPOSITORY"
             fi
           done
           gh release upload "$tag" dist/*.apk --clobber --repo "$GITHUB_REPOSITORY"
-          gh release edit "$tag" --title "Cartoon Read Beta 2 1.1.0-beta" \\
+          gh release edit "$tag" --title "Cartoon Read Beta 2 1.1.0-beta" \
             --prerelease --repo "$GITHUB_REPOSITORY"
