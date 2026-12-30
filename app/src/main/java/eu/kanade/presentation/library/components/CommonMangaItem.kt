@@ -26,6 +26,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Brush
@@ -131,10 +132,12 @@ private fun BoxScope.CoverTextOverlay(
             .background(
                 Brush.verticalGradient(
                     0f to Color.Transparent,
-                    1f to Color(0xAA000000),
+                    0.24f to MaterialTheme.colorScheme.surface.copy(alpha = 0.56f),
+                    1f to MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.94f),
                 ),
             )
-            .fillMaxHeight(0.33f)
+            .blur(8.dp)
+            .fillMaxHeight(0.42f)
             .fillMaxWidth()
             .align(Alignment.BottomCenter),
     )
@@ -148,13 +151,14 @@ private fun BoxScope.CoverTextOverlay(
                 .padding(8.dp),
             title = title,
             style = MaterialTheme.typography.titleSmall.copy(
-                color = Color.White,
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
                 shadow = Shadow(
-                    color = Color.Black,
-                    blurRadius = 4f,
+                    color = MaterialTheme.colorScheme.surface.copy(alpha = 0.6f),
+                    blurRadius = 3f,
                 ),
             ),
             minLines = 1,
+            maxLines = 3,
         )
         if (onClickContinueReading != null) {
             ContinueReadingButton(
