@@ -43,6 +43,8 @@ class UiPreferences(
 
     val goldFavoriteBorder: Preference<Boolean> = preferenceStore.getBoolean("gold_favorite_border", true)
 
+    val uiInteractionSounds: Preference<Boolean> = preferenceStore.getBoolean("ui_interaction_sounds", true)
+
     companion object {
         fun dateFormat(format: String, locale: Locale): DateTimeFormatter = when (format) {
             "" -> DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT).withLocale(locale)
