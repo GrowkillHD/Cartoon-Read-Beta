@@ -6,6 +6,7 @@ import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialExpressiveTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
@@ -30,6 +31,7 @@ import eu.kanade.presentation.theme.colorscheme.YinYangColorScheme
 import eu.kanade.presentation.theme.colorscheme.YotsubaColorScheme
 import mihon.app.di.appGraph
 import tachiyomi.presentation.core.components.material.LocalUiInteractionSoundsEnabled
+import tachiyomi.presentation.core.components.material.UiInteractionSoundPlayer
 import tachiyomi.presentation.core.util.collectAsState
 
 @Composable
@@ -41,6 +43,13 @@ fun TachiyomiTheme(
     val context = LocalContext.current
     val uiPreferences = remember { context.appGraph.uiPreferences }
     val interactionSoundsEnabled by uiPreferences.uiInteractionSounds.collectAsState()
+    LaunchedEffect(interactionSoundsEnabled) {
+        if (interactionSoundsEnabled) {
+            UiInteractionSoundPlayer.preload(context)
+        } else {
+            UiInteractionSoundPlayer.release()
+        }
+    }
     CompositionLocalProvider(LocalUiInteractionSoundsEnabled provides interactionSoundsEnabled) {
         BaseTachiyomiTheme(
             appTheme = appTheme ?: uiPreferences.appTheme.get(),
