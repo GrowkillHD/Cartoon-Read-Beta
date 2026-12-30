@@ -1,0 +1,84 @@
+name: Build Cartoon Read Beta 2 APK (feature branch)
+
+on:
+  push:
+    branches: [feature/eight-cartoonread-features]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: beta2-feature-apk-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up JDK
+        uses: actions/setup-java@d137f4ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          java-version-file: .github/.java-version
+          distribution: temurin
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+
+      - name: Add swap space
+        run: |
+          sudo fallocate -l 8G /extra-swap && sudo chmod 600 /extra-swap \
+            && sudo mkswap /extra-swap && sudo swapon /extra-swap || true
+
+      - name: Configure Beta 2 signing
+        env:
+          BETA_KEYSTORE_BASE64: ${{ secrets.BETA_KEYSTORE_BASE64 }}
+          BETA_KEYSTORE_PASSWORD: ${{ secrets.BETA_KEYSTORE_PASSWORD }}
+          BETA_KEY_ALIAS: ${{ secrets.BETA_KEY_ALIAS }}
+          BETA_KEY_PASSWORD: ${{ secrets.BETA_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          for name in BETA_KEYSTORE_BASE64 BETA_KEYSTORE_PASSWORD BETA_KEY_ALIAS BETA_KEY_PASSWORD; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Missing required GitHub Actions secret: $name"
+              exit 1
+            fi
+          done
+          printf '%s' "$BETA_KEYSTORE_BASE64" | base64 --decode > app/beta-release.p12
+          chmod 600 app/beta-release.p12
+          keytool -list -keystore app/beta-release.p12 -storetype PKCS12 \
+            -storepass "$BETA_KEYSTORE_PASSWORD" -alias "$BETA_KEY_ALIAS" >/dev/null
+
+      - name: Build signed release APKs
+        env:
+          BETA_KEYSTORE_PASSWORD: ${{ secrets.BETA_KEYSTORE_PASSWORD }}
+          BETA_KEY_ALIAS: ${{ secrets.BETA_KEY_ALIAS }}
+          BETA_KEY_PASSWORD: ${{ secrets.BETA_KEY_PASSWORD }}
+        run: ./gradlew --no-daemon :app:assembleRelease
+
+      - name: Verify signing and name APK files
+        run: |
+          set -euo pipefail
+          version_name=$(grep -m1 -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
+          version_code=$(grep -m1 -oP 'versionCode = \K[0-9]+' app/build.gradle.kts)
+          version="${version_name}-beta"
+          mkdir -p dist
+          for abi in arm64-v8a armeabi-v7a universal; do
+            source="app/build/outputs/apk/release/app-${abi}-release.apk"
+            test -s "$source"
+            apksigner verify --verbose --print-certs "$source"
+            cp "$source" "dist/CartoonRead-Beta2-${version}-${abi}.apk"
+          done
+          echo "Verified signed APKs for version ${version} (code ${version_code})."
+
+      - name: Upload APK files (no GitHub Release)
+        uses: actions/upload-artifact@v4
+        with:
+          name: CartoonRead-Beta2-APKs
+          path: dist/*.apk
+          if-no-files-found: error
+          retention-days: 14
