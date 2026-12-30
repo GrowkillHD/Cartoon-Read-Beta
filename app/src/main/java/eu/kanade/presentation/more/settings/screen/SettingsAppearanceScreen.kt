@@ -159,6 +159,11 @@ data object SettingsAppearanceScreen : SearchableSettings {
                     title = stringResource(MR.strings.pref_display_images_description),
                 ),
                 Preference.PreferenceItem.SwitchPreference(
+                    preference = uiPreferences.uiInteractionSounds,
+                    title = stringResource(MR.strings.pref_ui_interaction_sounds),
+                    subtitle = stringResource(MR.strings.pref_ui_interaction_sounds_summary),
+                ),
+                Preference.PreferenceItem.SwitchPreference(
                     preference = uiPreferences.goldFavoriteBorder,
                     title = stringResource(MR.strings.pref_gold_favorite_border),
                     subtitle = stringResource(MR.strings.pref_gold_favorite_border_summary),
