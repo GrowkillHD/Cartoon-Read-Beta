@@ -27,6 +27,12 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 
 ## [Unreleased]
 ### Added
+- Added the optional “Every time the app opens” library update mode. It queues one constrained update per app launch without creating a periodic schedule.
+- Added Midnight Aurora and Sakura Bloom themes, each with light and dark color schemes.
+- Made the Creator entry in About open the GrowkillHD GitHub profile.
+### Changed
+- Updated compact library cover titles to use a translucent, theme-colored gradient backdrop with softened edges.
+### Added
 - Add experimental high quality reader renderer (Settings → Advanced → Use high quality renderer) with better image scaling, page transition animations, dual page view and display cutout handling ([@wwww-wwww](https://github.com/wwww-wwww)) ([#3388](https://github.com/mihonapp/mihon/pull/3388))
   - Match background and transition page colors to the old reader ([@AntsyLich](https://github.com/AntsyLich)) ([#3765](https://github.com/mihonapp/mihon/pull/3765))
   - Support the Fit width, Fit height and Original size scale types and the zoom start position ([@wwww-wwww](https://github.com/wwww-wwww)) ([#3801](https://github.com/mihonapp/mihon/pull/3801))
