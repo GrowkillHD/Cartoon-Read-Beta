@@ -70,6 +70,7 @@ import eu.kanade.presentation.more.AppMigratingScreen
 import eu.kanade.presentation.more.settings.screen.browse.ExtensionStoreDeepLinkEvent
 import eu.kanade.presentation.more.settings.screen.openSettings
 import eu.kanade.tachiyomi.data.download.DownloadCache
+import eu.kanade.tachiyomi.data.library.LibraryUpdateWorker
 import eu.kanade.tachiyomi.data.notification.NotificationReceiver
 import eu.kanade.tachiyomi.extension.ExtensionManager
 import eu.kanade.tachiyomi.ui.base.activity.BaseActivity
@@ -191,6 +192,8 @@ class MainActivity : BaseActivity() {
             finish()
             return
         }
+
+        LibraryUpdateWorker.startOnAppOpen(this)
 
         setComposeContent {
             val appMigrating by isAppMigrating.collectAsState()
