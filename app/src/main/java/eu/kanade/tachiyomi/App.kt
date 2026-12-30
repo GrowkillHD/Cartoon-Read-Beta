@@ -269,7 +269,7 @@ class App : Application(), DefaultLifecycleObserver, SingletonImageLoader.Factor
 
     override fun onStart(owner: LifecycleOwner) {
         SecureActivityDelegate.onApplicationStart(this)
-        if (appGraph.uiPreferences.uiInteractionSounds.get()) {
+        if (uiPreferences.uiInteractionSounds.get()) {
             UiInteractionSoundPlayer.preload(this)
         }
         scope.launch { LibraryUpdateWorker.startOnAppOpen(this@App) }
