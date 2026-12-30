@@ -19,6 +19,7 @@ import androidx.compose.runtime.NonRestartableComposable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
@@ -54,6 +55,7 @@ fun Surface(
     content: @Composable () -> Unit,
 ) {
     val absoluteElevation = LocalAbsoluteTonalElevation.current + tonalElevation
+    val context = LocalContext.current
     val interactionSoundsEnabled = LocalUiInteractionSoundsEnabled.current
     CompositionLocalProvider(
         LocalContentColor provides contentColor,
@@ -79,7 +81,7 @@ fun Surface(
                     role = Role.Button,
                     onLongClick = onLongClick,
                     onClick = {
-                        if (enabled && interactionSoundsEnabled) UiInteractionSoundPlayer.play()
+                        if (enabled && interactionSoundsEnabled) UiInteractionSoundPlayer.play(context)
                         onClick()
                     },
                 ),
