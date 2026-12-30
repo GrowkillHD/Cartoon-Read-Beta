@@ -3,8 +3,6 @@ name: Extract beta project archive
 on:
   push:
     branches: [main]
-    paths:
-      - Cartoon-Read-Beta-Prepared.zip
 
 permissions:
   contents: write
