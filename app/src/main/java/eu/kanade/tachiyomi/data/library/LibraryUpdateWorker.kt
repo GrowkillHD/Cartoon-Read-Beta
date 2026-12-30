@@ -447,6 +447,9 @@ class LibraryUpdateWorker(private val context: Context, workerParams: WorkerPara
         ) {
             val preferences = context.appGraph.libraryPreferences
             val interval = prefInterval ?: preferences.autoUpdateInterval.get()
+            if (interval != LibraryPreferences.AUTO_UPDATE_ON_APP_OPEN) {
+                context.workManager.cancelUniqueWork(WORK_NAME_ON_APP_OPEN)
+            }
             if (interval > 0) {
                 val restrictions = preferences.autoUpdateDeviceRestrictions.get()
                 val networkType = if (DEVICE_NETWORK_NOT_METERED in restrictions) {
