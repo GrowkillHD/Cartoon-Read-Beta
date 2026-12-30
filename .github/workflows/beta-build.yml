@@ -1,0 +1,76 @@
+name: Build Cartoon Read Beta
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "**"
+      - ".github/workflows/beta-build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cartoon-read-beta-build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Check and build beta APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Run project checks and build release APKs
+        run: ./gradlew --no-daemon check :app:assembleRelease
+
+      - name: Prepare downloadable APK files
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          shopt -s nullglob
+          apks=(app/build/outputs/apk/release/*.apk)
+          if (( ${#apks[@]} == 0 )); then
+            echo "No release APKs were produced."
+            exit 1
+          fi
+          for apk in "${apks[@]}"; do
+            filename="$(basename "$apk")"
+            case "$filename" in
+              *arm64-v8a*) abi="arm64-v8a" ;;
+              *armeabi-v7a*) abi="armeabi-v7a" ;;
+              *x86_64*) abi="x86_64" ;;
+              *x86*) abi="x86" ;;
+              *universal*) abi="universal" ;;
+              *) abi="${filename%.apk}" ;;
+            esac
+            cp "$apk" "dist/CartoonRead-Beta-1.1.0-${abi}.apk"
+          done
+          ls -lh dist
+
+      - name: Publish beta prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="beta-v1.1.0-build.${GITHUB_RUN_NUMBER}"
+          gh release create "$tag" dist/*.apk \
+            --title "Cartoon Read Beta 1.1.0 (Build ${GITHUB_RUN_NUMBER})" \
+            --prerelease \
+            --generate-notes
