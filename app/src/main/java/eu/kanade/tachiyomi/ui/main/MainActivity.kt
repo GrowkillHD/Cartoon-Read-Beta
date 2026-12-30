@@ -178,7 +178,7 @@ class MainActivity : BaseActivity() {
 
         super.onCreate(savedInstanceState)
 
-        if (isLaunch && !intent.getBooleanExtra(EXTRA_STARTUP_SPLASH_COMPLETE, false)) {
+        if (isLaunch && isTaskRoot && !intent.getBooleanExtra(EXTRA_STARTUP_SPLASH_COMPLETE, false)) {
             startActivity(
                 Intent(this, StartupSplashActivity::class.java)
                     .putExtra(StartupSplashActivity.EXTRA_ORIGINAL_INTENT, intent),
