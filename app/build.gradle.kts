@@ -61,6 +61,7 @@ android {
         val release = getByName("release") {
             applicationIdSuffix = ".beta2"
             versionNameSuffix = "-beta"
+            resValue("string", "app_name", "Cartoon Read Beta 2")
 
             isMinifyEnabled = true
             isShrinkResources = true
