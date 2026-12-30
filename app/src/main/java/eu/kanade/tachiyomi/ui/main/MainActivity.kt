@@ -178,6 +178,16 @@ class MainActivity : BaseActivity() {
 
         super.onCreate(savedInstanceState)
 
+        if (isLaunch && !intent.getBooleanExtra(EXTRA_STARTUP_SPLASH_COMPLETE, false)) {
+            startActivity(
+                Intent(this, StartupSplashActivity::class.java)
+                    .putExtra(StartupSplashActivity.EXTRA_ORIGINAL_INTENT, intent),
+            )
+            finish()
+            overridePendingTransition(0, 0)
+            return
+        }
+
         lifecycleScope.launch {
             Migrator.awaitAndRelease()
             isAppMigrating.value = false
@@ -606,6 +616,7 @@ class MainActivity : BaseActivity() {
         const val INTENT_SEARCH = "eu.kanade.tachiyomi.SEARCH"
         const val INTENT_SEARCH_QUERY = "query"
         const val INTENT_SEARCH_FILTER = "filter"
+        const val EXTRA_STARTUP_SPLASH_COMPLETE = "eu.kanade.tachiyomi.extra.STARTUP_SPLASH_COMPLETE"
     }
 }
 
