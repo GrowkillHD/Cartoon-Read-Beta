@@ -65,5 +65,4 @@ class ExtensionLoaderTest {
             legacyNsfwValue = 0,
         ) shouldBe ContentWarning.SAFE
     }
-
 }
