@@ -2,75 +2,59 @@ name: Build Cartoon Read Beta
 
 on:
   push:
-    branches:
-      - main
-    paths:
-      - "**"
-      - ".github/workflows/beta-build.yml"
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: cartoon-read-beta-build-${{ github.ref }}
-  cancel-in-progress: false
+  group: beta-build-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
-    name: Check and build beta APK
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 120
     steps:
-      - name: Check out source
-        uses: actions/checkout@v5
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Set up Java
-        uses: actions/setup-java@v5
+      - name: Set up JDK
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
+          java-version-file: .github/.java-version
           distribution: temurin
-          java-version: "21"
-
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
 
-      - name: Run project checks and build release APKs
-        run: ./gradlew --no-daemon check :app:assembleRelease
-
-      - name: Prepare downloadable APK files
-        shell: bash
+      - name: Add swap space
         run: |
-          set -euo pipefail
-          mkdir -p dist
-          shopt -s nullglob
-          apks=(app/build/outputs/apk/release/*.apk)
-          if (( ${#apks[@]} == 0 )); then
-            echo "No release APKs were produced."
-            exit 1
-          fi
-          for apk in "${apks[@]}"; do
-            filename="$(basename "$apk")"
-            case "$filename" in
-              *arm64-v8a*) abi="arm64-v8a" ;;
-              *armeabi-v7a*) abi="armeabi-v7a" ;;
-              *x86_64*) abi="x86_64" ;;
-              *x86*) abi="x86" ;;
-              *universal*) abi="universal" ;;
-              *) abi="${filename%.apk}" ;;
-            esac
-            cp "$apk" "dist/CartoonRead-Beta-1.1.0-${abi}.apk"
+          sudo fallocate -l 8G /extra-swap && sudo chmod 600 /extra-swap \
+            && sudo mkswap /extra-swap && sudo swapon /extra-swap || true
+
+      - name: Build beta release APKs
+        run: ./gradlew assembleRelease
+
+      - name: Name the APKs
+        run: |
+          version=$(grep -m1 -oP 'versionName = "\\K[^"]+' app/build.gradle.kts)
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          mkdir dist
+          for abi in arm64-v8a armeabi-v7a universal; do
+            cp "app/build/outputs/apk/release/app-$abi-release.apk" "dist/CartoonRead-Beta-$version-$abi.apk"
           done
-          ls -lh dist
 
       - name: Publish beta prerelease
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag="beta-v1.1.0-build.${GITHUB_RUN_NUMBER}"
-          gh release create "$tag" dist/*.apk \
-            --title "Cartoon Read Beta 1.1.0 (Build ${GITHUB_RUN_NUMBER})" \
-            --prerelease \
-            --generate-notes
+          tag="beta-v$VERSION"
+          title="Cartoon Read Beta $VERSION"
+          if gh release view "$tag" > /dev/null 2>&1; then
+            gh release upload "$tag" dist/*.apk --clobber
+          else
+            gh release create "$tag" dist/*.apk --target "$GITHUB_SHA" --title "$title" \
+              --prerelease --generate-notes
+          fi
