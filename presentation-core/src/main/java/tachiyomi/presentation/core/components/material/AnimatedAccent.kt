@@ -1,5 +1,6 @@
 package tachiyomi.presentation.core.components.material
 
+import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -17,17 +18,18 @@ import androidx.compose.ui.graphics.Brush
 @Composable
 fun rememberAnimatedAccentBrush(enabled: Boolean): Brush? {
     val transition = rememberInfiniteTransition(label = "cartoonReadAccent")
+    val animationSpec: AnimationSpec<Float> = if (enabled) {
+        infiniteRepeatable(
+            animation = tween(durationMillis = 5200, easing = LinearEasing),
+            repeatMode = RepeatMode.Reverse,
+        )
+    } else {
+        snap()
+    }
     val progress by transition.animateFloat(
         initialValue = 0f,
         targetValue = 1f,
-        animationSpec = if (enabled) {
-            infiniteRepeatable(
-                animation = tween(durationMillis = 5200, easing = LinearEasing),
-                repeatMode = RepeatMode.Reverse,
-            )
-        } else {
-            snap()
-        },
+        animationSpec = animationSpec,
         label = "cartoonReadAccentProgress",
     )
     if (!enabled) return null
