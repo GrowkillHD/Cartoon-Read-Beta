@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'Cartoon-Read-Beta-Prepared.zip'
+  workflow_dispatch:
 
 permissions:
   contents: write
