@@ -42,7 +42,6 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
-
     signingConfigs {
         create("betaRelease") {
             storeFile = file("beta-release.p12")
