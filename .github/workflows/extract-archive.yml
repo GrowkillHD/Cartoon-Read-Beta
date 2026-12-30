@@ -1,0 +1,36 @@
+name: Extract beta project archive
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - Cartoon-Read-Beta-Prepared.zip
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Extract project into repository root
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="Cartoon-Read-Beta-Prepared.zip"
+          test -f "$archive"
+          tmp="$(mktemp -d)"
+          unzip -q "$archive" -d "$tmp"
+          rsync -a --delete --exclude='.git' --exclude="$archive" "$tmp"/ ./
+          rm -f "$archive"
+          rm -f .github/workflows/extract-archive.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Extract prepared beta project source"
+            git push
+          fi
