@@ -250,6 +250,8 @@
     <string name="theme_tealturquoise">Teal &amp; Turquoise</string>
     <string name="theme_yinyang">Yin &amp; Yang</string>
     <string name="theme_yotsuba">Yotsuba</string>
+    <string name="theme_midnight_aurora">Midnight Aurora</string>
+    <string name="theme_sakura_bloom">Sakura Bloom</string>
     <string name="theme_cartoonpop">Cartoon Pop</string>
     <string name="theme_tidalwave">Tidal Wave</string>
     <string name="pref_dark_theme_pure_black">Pure black dark mode</string>
