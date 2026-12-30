@@ -184,7 +184,6 @@ class MainActivity : BaseActivity() {
                     .putExtra(StartupSplashActivity.EXTRA_ORIGINAL_INTENT, intent),
             )
             finish()
-            overridePendingTransition(0, 0)
             return
         }
 
