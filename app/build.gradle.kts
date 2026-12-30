@@ -157,6 +157,7 @@ android {
         viewBinding = true
         buildConfig = true
         aidl = true
+        resValues = true
     }
 
     lint {
