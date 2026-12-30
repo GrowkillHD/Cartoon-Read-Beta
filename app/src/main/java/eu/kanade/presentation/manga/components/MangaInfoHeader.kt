@@ -435,7 +435,7 @@ private fun MangaAndSourceTitlesSmall(
                 status = manga.status,
                 rating = manga.rating,
                 views = manga.stats.views,
-            followers = manga.stats.followers,
+                followers = manga.stats.followers,
                 source = source,
                 sourceName = sourceName,
                 isStubSource = isStubSource,
