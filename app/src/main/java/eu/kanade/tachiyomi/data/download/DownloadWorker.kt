@@ -105,7 +105,7 @@ class DownloadWorker(context: Context, workerParams: WorkerParameters) : Corouti
                 .addTag(TAG)
                 .build()
             WorkManager.getInstance(context)
-                .enqueueUniqueWork(TAG, ExistingWorkPolicy.KEEP, request)
+                .enqueueUniqueWork(TAG, ExistingWorkPolicy.REPLACE, request)
         }
 
         fun isRunningFlow(context: Context): Flow<Boolean> {
