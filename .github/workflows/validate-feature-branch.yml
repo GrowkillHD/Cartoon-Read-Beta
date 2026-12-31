@@ -34,8 +34,11 @@ jobs:
           sudo fallocate -l 8G /extra-swap && sudo chmod 600 /extra-swap \
             && sudo mkswap /extra-swap && sudo swapon /extra-swap || true
 
+      - name: Run formatting checks first
+        run: ./gradlew --no-daemon spotlessCheck
+
       - name: Run full project checks
-        run: ./gradlew check
+        run: ./gradlew --no-daemon check
 
       - name: Compile frame timing benchmark
         run: ./gradlew --no-daemon :baseline-profile:compileBenchmarkReleaseKotlin
@@ -43,6 +46,9 @@ jobs:
   clean-data-startup:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    env:
+      # GitHub-hosted Linux runners do not expose KVM; explicitly allow QEMU TCG.
+      ANDROID_I_WANT_MY_TCG: yes
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -65,7 +71,7 @@ jobs:
           arch: x86_64
           profile: pixel_2
           disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot -wipe-data
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot -wipe-data -no-metrics
           script: |
             set -euo pipefail
             ./gradlew --no-daemon :app:assembleDebug
