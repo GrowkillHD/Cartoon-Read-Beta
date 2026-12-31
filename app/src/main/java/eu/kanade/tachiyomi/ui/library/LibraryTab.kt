@@ -85,6 +85,8 @@ fun LibraryTab() {
             val title = state.getToolbarTitle(
                 defaultTitle = stringResource(MR.strings.label_library),
                 defaultCategoryTitle = stringResource(MR.strings.label_default),
+                allCategoryTitle = stringResource(MR.strings.all),
+                uncategorizedCategoryTitle = stringResource(MR.strings.label_uncategorized),
                 page = state.coercedActiveCategoryIndex,
             )
             LibraryToolbar(
@@ -95,7 +97,12 @@ fun LibraryTab() {
                 onClickSelectAll = viewModel::selectAll,
                 onClickInvertSelection = viewModel::invertSelection,
                 onClickFilter = viewModel::showSettingsDialog,
-                onClickRefresh = { scope.launch { val _ = onClickRefresh(state.activeCategory) } },
+                onClickRefresh = {
+                    scope.launch {
+                        val category = state.activeCategory?.takeUnless { it.id == ALL_LIBRARY_CATEGORY_ID }
+                        val _ = onClickRefresh(category)
+                    }
+                },
                 onClickGlobalUpdate = { scope.launch { val _ = onClickRefresh(null) } },
                 onClickOpenRandomManga = {
                     scope.launch {

@@ -79,6 +79,15 @@ import tachiyomi.source.local.isLocal
 import kotlin.random.Random
 import kotlin.time.Duration.Companion.seconds
 
+const val ALL_LIBRARY_CATEGORY_ID = -1L
+
+private val ALL_LIBRARY_CATEGORY = Category(
+    id = ALL_LIBRARY_CATEGORY_ID,
+    name = "",
+    order = Long.MIN_VALUE,
+    flags = 0L,
+)
+
 @Inject
 @ViewModelKey
 @ContributesIntoMap(AppScope::class, binding = binding<ViewModel>())
@@ -199,7 +208,8 @@ class LibraryViewModel(
             searchQuery = searchQuery,
             selection = selection,
             hasActiveFilters = hasActiveFilters,
-            showCategoryTabs = display.showCategoryTabs,
+            showCategoryTabs = display.showCategoryTabs ||
+                library?.data?.categories?.any { !it.isSystemCategory } == true,
             showMangaCount = display.showMangaCount,
             showMangaContinueButton = display.showMangaContinueButton,
             dialog = dialog,
@@ -301,8 +311,21 @@ class LibraryViewModel(
                 groupCache.getOrPut(categoryId) { mutableListOf() }.add(item.id)
             }
         }
-        return categories.filter { showSystemCategory || !it.isSystemCategory }
-            .associateWith { groupCache[it.id]?.toList().orEmpty() }
+
+        val userCategories = categories.filterNot(Category::isSystemCategory)
+        val visibleCategories = if (userCategories.isNotEmpty()) {
+            listOf(ALL_LIBRARY_CATEGORY) + categories
+        } else {
+            categories.filter { showSystemCategory || !it.isSystemCategory }
+        }
+
+        return visibleCategories.associateWith { category ->
+            if (category.id == ALL_LIBRARY_CATEGORY_ID) {
+                map { it.id }
+            } else {
+                groupCache[category.id]?.toList().orEmpty()
+            }
+        }
     }
 
     private fun Map<Category, List</* LibraryItem */ Long>>.applySort(
@@ -727,8 +750,8 @@ class LibraryViewModel(
             // Create a copy of selected manga
             val mangaList = selectedManga
 
-            // Hide the default category because it has a different behavior than the ones from db.
-            val categories = state.value.displayedCategories.filter { it.id != 0L }
+            // All and Uncategorized are library views, not user-managed category assignments.
+            val categories = state.value.displayedCategories.filter { it.id > 0L }
 
             val mangaCategoryIds = mangaList.map { getCategoryIds(it) }
             val common = mangaCategoryIds.reduceOrNull { set1, set2 -> set1 intersect set2 }.orEmpty()
@@ -840,11 +863,17 @@ class LibraryViewModel(
         fun getToolbarTitle(
             defaultTitle: String,
             defaultCategoryTitle: String,
+            allCategoryTitle: String,
+            uncategorizedCategoryTitle: String,
             page: Int,
         ): LibraryToolbarTitle {
             val category = displayedCategories.getOrNull(page) ?: return LibraryToolbarTitle(defaultTitle)
-            val categoryName = category.let {
-                if (it.isSystemCategory) defaultCategoryTitle else it.name
+            val categoryName = when {
+                category.id == ALL_LIBRARY_CATEGORY_ID -> allCategoryTitle
+                category.isSystemCategory && displayedCategories.any { it.id == ALL_LIBRARY_CATEGORY_ID } ->
+                    uncategorizedCategoryTitle
+                category.isSystemCategory -> defaultCategoryTitle
+                else -> category.name
             }
             val title = if (showCategoryTabs) defaultTitle else categoryName
             val count = when {
