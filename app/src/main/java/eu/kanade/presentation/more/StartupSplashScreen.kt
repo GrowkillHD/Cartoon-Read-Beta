@@ -12,8 +12,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -27,6 +29,8 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import mihon.icons.materialsymbols.MaterialSymbols
+import mihon.icons.materialsymbols.rounded.Verified
 import eu.kanade.tachiyomi.R
 import kotlinx.coroutines.delay
 import tachiyomi.i18n.MR
@@ -87,13 +91,24 @@ fun StartupSplashScreen(onFinished: () -> Unit) {
                 textAlign = TextAlign.Center,
                 modifier = Modifier.graphicsLayer { alpha = fade.value },
             )
-            Text(
-                text = stringResource(MR.strings.made_by, CREATOR_NAME),
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center,
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.graphicsLayer { alpha = fade.value },
-            )
+            ) {
+                Text(
+                    text = stringResource(MR.strings.made_by, CREATOR_NAME),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
+                )
+                Icon(
+                    imageVector = MaterialSymbols.Rounded.Verified,
+                    contentDescription = stringResource(MR.strings.creator_badge_description),
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(18.dp),
+                )
+            }
         }
     }
 }
