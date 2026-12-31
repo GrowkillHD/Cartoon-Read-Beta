@@ -20,7 +20,6 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
 import eu.kanade.domain.ui.UiPreferences
 import eu.kanade.presentation.components.AppBar
-import eu.kanade.presentation.more.CREATOR_NAME
 import eu.kanade.presentation.more.LogoHeader
 import eu.kanade.presentation.more.settings.widget.TextPreferenceWidget
 import eu.kanade.presentation.util.rememberIs24HourSystem
@@ -81,6 +80,7 @@ fun AboutScreen() {
             item {
                 LogoHeader(
                     iconPadding = PaddingValues(vertical = 32.dp),
+                    onCreatorClick = { uriHandler.openUri("https://github.com/GrowkillHD") },
                 )
             }
 
@@ -136,22 +136,6 @@ fun AboutScreen() {
                         },
                     )
                 }
-            }
-
-            item {
-                TextPreferenceWidget(
-                    title = stringResource(MR.strings.about_creator),
-                    subtitle = CREATOR_NAME,
-                    subtitleWidget = {
-                        Icon(
-                            imageVector = MaterialSymbols.Rounded.Verified,
-                            contentDescription = stringResource(MR.strings.creator_badge_description),
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(18.dp),
-                        )
-                    },
-                    onPreferenceClick = { uriHandler.openUri("https://github.com/GrowkillHD") },
-                )
             }
 
             item {
