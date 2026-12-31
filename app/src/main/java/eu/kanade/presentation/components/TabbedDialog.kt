@@ -30,6 +30,7 @@ import mihon.icons.materialsymbols.rounded.MoreVert
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.LocalSheetOpened
 import tachiyomi.presentation.core.components.material.TabText
+import tachiyomi.presentation.core.components.material.uiInteractionSoundClick
 import tachiyomi.presentation.core.i18n.stringResource
 
 object TabbedDialogPaddings {
@@ -62,7 +63,7 @@ fun TabbedDialog(
                     tabTitles.fastForEachIndexed { index, tab ->
                         Tab(
                             selected = pagerState.currentPage == index,
-                            onClick = { scope.launch { pagerState.animateScrollToPage(index) } },
+                            onClick = uiInteractionSoundClick { scope.launch { pagerState.animateScrollToPage(index) } },
                             text = { TabText(text = tab) },
                             unselectedContentColor = MaterialTheme.colorScheme.onSurface,
                         )
@@ -88,7 +89,7 @@ private fun MoreMenu(
 ) {
     var expanded by remember { mutableStateOf(false) }
     Box(modifier = Modifier.wrapContentSize(Alignment.TopStart)) {
-        IconButton(onClick = { expanded = true }) {
+        IconButton(onClick = uiInteractionSoundClick { expanded = true }) {
             Icon(
                 imageVector = MaterialSymbols.Rounded.MoreVert,
                 contentDescription = stringResource(MR.strings.label_more),

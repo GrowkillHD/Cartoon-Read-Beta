@@ -23,6 +23,7 @@ import mihon.icons.materialsymbols.rounded.RadioButtonChecked
 import mihon.icons.materialsymbols.rounded.RadioButtonUnchecked
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.i18n.stringResource
+import tachiyomi.presentation.core.components.material.uiInteractionSoundClick
 import androidx.compose.material3.DropdownMenu as ComposeDropdownMenu
 
 /**
@@ -59,7 +60,7 @@ fun RadioMenuItem(
 ) {
     DropdownMenuItem(
         text = text,
-        onClick = onClick,
+        onClick = uiInteractionSoundClick(onClick),
         trailingIcon = {
             if (isChecked) {
                 Icon(
@@ -90,7 +91,7 @@ fun NestedMenuItem(
     Box {
         DropdownMenuItem(
             text = text,
-            onClick = { nestedExpanded = true },
+            onClick = uiInteractionSoundClick { nestedExpanded = true },
             trailingIcon = {
                 Icon(
                     imageVector = MaterialSymbols.AutoMirroredRounded.ArrowRight,

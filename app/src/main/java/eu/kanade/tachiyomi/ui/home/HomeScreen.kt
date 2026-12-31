@@ -61,6 +61,7 @@ import soup.compose.material.motion.animation.materialFadeThroughOut
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.i18n.pluralStringResource
 import tachiyomi.presentation.core.i18n.stringResource
+import tachiyomi.presentation.core.components.material.uiInteractionSoundClick
 
 @Serializable
 sealed interface TopLevelRoute : NavKey {
@@ -246,7 +247,7 @@ private fun NavigationSuiteItem(
     NavigationSuiteItem(
         navigationSuiteType = navigationSuiteType,
         selected = selected,
-        onClick = {
+        onClick = uiInteractionSoundClick {
             if (!selected) {
                 tabNavigator.replaceAll(tab)
             } else {

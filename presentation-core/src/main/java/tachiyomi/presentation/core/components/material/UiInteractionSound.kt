@@ -58,7 +58,7 @@ object UiInteractionSoundPlayer {
         ensureLoaded(context)
         val soundPool = pool ?: return
         if (availableSoundIds().isEmpty()) {
-            // Keep the first tap instead of silently dropping it while the WAV files load.
+            // Keep the first tap instead of silently dropping it while the sound samples load.
             pendingPlay = true
             return
         }
@@ -105,5 +105,16 @@ fun uiInteractionSoundClick(onClick: () -> Unit): () -> Unit {
     return {
         if (soundsEnabled) UiInteractionSoundPlayer.play(context)
         onClick()
+    }
+}
+
+/** Adds the same acknowledgement sound to callbacks that carry a value. */
+@Composable
+fun <T> uiInteractionSoundChange(onChange: (T) -> Unit): (T) -> Unit {
+    val context = LocalContext.current
+    val soundsEnabled = LocalUiInteractionSoundsEnabled.current
+    return { value ->
+        if (soundsEnabled) UiInteractionSoundPlayer.play(context)
+        onChange(value)
     }
 }

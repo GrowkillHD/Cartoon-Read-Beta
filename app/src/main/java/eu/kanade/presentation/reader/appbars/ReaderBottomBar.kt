@@ -16,6 +16,7 @@ import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.rounded.Crop
 import mihon.icons.materialsymbols.rounded.Settings
 import tachiyomi.i18n.MR
+import tachiyomi.presentation.core.components.material.uiInteractionSoundClick
 import tachiyomi.presentation.core.i18n.stringResource
 
 @Composable
@@ -35,28 +36,28 @@ fun ReaderBottomBar(
         horizontalArrangement = Arrangement.SpaceEvenly,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        IconButton(onClick = onClickReadingMode) {
+        IconButton(onClick = uiInteractionSoundClick(onClickReadingMode)) {
             Icon(
                 imageVector = readingMode.icon,
                 contentDescription = stringResource(MR.strings.viewer),
             )
         }
 
-        IconButton(onClick = onClickOrientation) {
+        IconButton(onClick = uiInteractionSoundClick(onClickOrientation)) {
             Icon(
                 imageVector = orientation.icon,
                 contentDescription = stringResource(MR.strings.rotation_type),
             )
         }
 
-        IconButton(onClick = onClickCropBorder) {
+        IconButton(onClick = uiInteractionSoundClick(onClickCropBorder)) {
             Icon(
                 imageVector = if (cropEnabled) MaterialSymbols.Rounded.Crop else CustomMaterialSymbols.Rounded.CropOff,
                 contentDescription = stringResource(MR.strings.pref_crop_borders),
             )
         }
 
-        IconButton(onClick = onClickSettings) {
+        IconButton(onClick = uiInteractionSoundClick(onClickSettings)) {
             Icon(
                 imageVector = MaterialSymbols.Rounded.Settings,
                 contentDescription = stringResource(MR.strings.action_settings),

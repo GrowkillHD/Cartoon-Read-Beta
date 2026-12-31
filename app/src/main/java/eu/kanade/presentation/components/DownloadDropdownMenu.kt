@@ -9,6 +9,7 @@ import eu.kanade.presentation.manga.DownloadAction
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.i18n.pluralStringResource
 import tachiyomi.presentation.core.i18n.stringResource
+import tachiyomi.presentation.core.components.material.uiInteractionSoundClick
 
 @Composable
 fun DownloadDropdownMenu(
@@ -63,7 +64,7 @@ private fun DownloadDropdownMenuItems(
     options.forEach { (downloadAction, string) ->
         DropdownMenuItem(
             text = { Text(text = string) },
-            onClick = {
+            onClick = uiInteractionSoundClick {
                 onDownloadClicked(downloadAction)
                 onDismissRequest()
             },

@@ -63,6 +63,7 @@ import mihon.icons.materialsymbols.rounded.MoreVert
 import mihon.icons.materialsymbols.rounded.RemoveDone
 import mihon.icons.materialsymbols.rounded.SwapCalls
 import tachiyomi.i18n.MR
+import tachiyomi.presentation.core.components.material.uiInteractionSoundClick
 import tachiyomi.presentation.core.i18n.stringResource
 import kotlin.time.Duration.Companion.seconds
 
@@ -199,7 +200,7 @@ private fun RowScope.Button(
                 interactionSource = null,
                 indication = ripple(bounded = false),
                 onLongClick = onLongClick,
-                onClick = onClick,
+                onClick = uiInteractionSoundClick(onClick),
             ),
         contentAlignment = Alignment.Center,
     ) {
@@ -340,11 +341,11 @@ fun LibraryBottomActionMenu(
                         ) {
                             DropdownMenuItem(
                                 text = { Text(stringResource(MR.strings.migrate)) },
-                                onClick = onMigrateClicked,
+                                onClick = uiInteractionSoundClick(onMigrateClicked),
                             )
                             DropdownMenuItem(
                                 text = { Text(stringResource(MR.strings.action_delete)) },
-                                onClick = onDeleteClicked,
+                                onClick = uiInteractionSoundClick(onDeleteClicked),
                             )
                         }
                     }

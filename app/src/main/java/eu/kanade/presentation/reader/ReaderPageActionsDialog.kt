@@ -22,6 +22,7 @@ import mihon.icons.materialsymbols.rounded.Save
 import mihon.icons.materialsymbols.rounded.Share
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.ActionButton
+import tachiyomi.presentation.core.components.material.uiInteractionSoundClick
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
 
@@ -96,12 +97,12 @@ private fun SetCoverDialog(
             Text(stringResource(MR.strings.confirm_set_image_as_cover))
         },
         confirmButton = {
-            TextButton(onClick = onConfirm) {
+            TextButton(onClick = uiInteractionSoundClick(onConfirm)) {
                 Text(stringResource(MR.strings.action_ok))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            TextButton(onClick = uiInteractionSoundClick(onDismiss)) {
                 Text(stringResource(MR.strings.action_cancel))
             }
         },

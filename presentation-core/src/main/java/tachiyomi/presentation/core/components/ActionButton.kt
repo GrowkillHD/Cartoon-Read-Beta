@@ -12,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextAlign
 import tachiyomi.presentation.core.components.material.padding
+import tachiyomi.presentation.core.components.material.uiInteractionSoundClick
 
 @Composable
 fun ActionButton(
@@ -22,7 +23,7 @@ fun ActionButton(
 ) {
     TextButton(
         modifier = modifier,
-        onClick = onClick,
+        onClick = uiInteractionSoundClick(onClick),
     ) {
         Column(
             verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.extraSmall),

@@ -26,7 +26,7 @@ fun IconToggleButton(
 ) {
     FilledIconToggleButton(
         checked = checked,
-        onCheckedChange = onCheckedChange,
+        onCheckedChange = uiInteractionSoundChange(onCheckedChange),
         modifier = modifier
             .height(48.dp),
     ) {
