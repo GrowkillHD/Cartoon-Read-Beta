@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">Cartoon Read Beta v1.2.0</string>
-    <string name="startup_splash_brand">Cartoon Read Beta v1.2.0</string>
+    <string name="app_name" translatable="false">Cartoon Read</string>
+    <string name="startup_splash_brand">Cartoon Read</string>
 
     <!-- Generic strings -->
     <string name="on">On</string>
@@ -732,6 +732,7 @@
       <!-- About section -->
     <string name="website">Website</string>
     <string name="version">Version</string>
+    <string name="build_details">Build details</string>
     <string name="whats_new">What\'s new</string>
     <string name="licenses">Open source licenses</string>
     <string name="privacy_policy">Privacy policy</string>
