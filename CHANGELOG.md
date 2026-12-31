@@ -10,6 +10,20 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 - `Fixed` - for any bug fixes.
 - `Other` - for technical stuff.
 
+## [Cartoon Read 1.2.0] - 2026-12-31
+### Added
+- Show the Cartoon Read beta version on startup, More, and About.
+- Add creator and Mihon verification badges in About.
+- Show each series' assigned categories beside its title.
+- Add All and Uncategorized views to the Library when user categories exist.
+
+### Changed
+- Keep All and Uncategorized as built-in Library views rather than editable categories.
+- All shows every saved series; Uncategorized shows series without a user category.
+
+### Fixed
+- Keep the original Default Library behavior until a user creates a category.
+
 ## [Cartoon Read 1.1.0] - 2026-12-29
 ### Fixed
 - An older release is no longer offered as an update
