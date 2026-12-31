@@ -117,4 +117,4 @@ jobs:
           done
           gh release upload "$tag" dist/*.apk --clobber --repo "$GITHUB_REPOSITORY"
           gh release edit "$tag" --title "Cartoon Read Beta 2 $version" \
-            --prerelease --repo "$GITHUB_REPOSITORY"
+            "${notes_args[@]}" --prerelease --repo "$GITHUB_REPOSITORY"
