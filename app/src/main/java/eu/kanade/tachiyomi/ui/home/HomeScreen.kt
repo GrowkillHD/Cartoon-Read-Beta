@@ -59,8 +59,8 @@ import mihon.presentation.core.util.isTabletUi
 import soup.compose.material.motion.animation.materialFadeThroughIn
 import soup.compose.material.motion.animation.materialFadeThroughOut
 import tachiyomi.i18n.MR
-import tachiyomi.presentation.core.i18n.pluralStringResource
 import tachiyomi.presentation.core.components.material.uiInteractionSoundClick
+import tachiyomi.presentation.core.i18n.pluralStringResource
 import tachiyomi.presentation.core.i18n.stringResource
 
 @Serializable
@@ -331,7 +331,7 @@ sealed interface TabEvent {
     data class Library(val mangaIdToOpen: Long? = null, val query: String? = null) : TabEvent
     data object Updates : TabEvent
     data object History : TabEvent
-    data class Browse(val toExtensions: Boolean = false) : TabEvent
+    data object Browse : TabEvent
     data class More(val toDownloads: Boolean) : TabEvent
 }
 
