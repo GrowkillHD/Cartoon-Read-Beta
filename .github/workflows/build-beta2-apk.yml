@@ -98,9 +98,15 @@ jobs:
           version_name=$(grep -m1 -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
           version="${version_name}-beta"
           tag="beta2-v${version_name}"
+          notes_file="release-notes/v${version_name}.md"
+          if [ -f "$notes_file" ]; then
+            notes_args=(--notes-file "$notes_file")
+          else
+            notes_args=(--notes "Cartoon Read Beta 2 $version.")
+          fi
           if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release create "$tag" --title "Cartoon Read Beta 2 $version" \
-              --notes "Cartoon Read Beta 2 $version." --prerelease --repo "$GITHUB_REPOSITORY"
+              "${notes_args[@]}" --prerelease --repo "$GITHUB_REPOSITORY"
           fi
           for abi in arm64-v8a armeabi-v7a universal; do
             old_asset="CartoonRead-Beta2-$version-$abi.apk"
