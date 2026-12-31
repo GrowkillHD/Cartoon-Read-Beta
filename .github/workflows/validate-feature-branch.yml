@@ -73,24 +73,3 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot -wipe-data -no-metrics
           script: bash .github/scripts/verify-clean-data-startup.sh
-              exit 1
-            fi
-
-            sleep 15
-            if ! adb shell pidof app.cartoonread.dev; then
-              echo "::error::The app exited after its first clean-data launch."
-              adb logcat -d -v threadtime
-              exit 1
-            fi
-            crash_log=$(adb logcat -d -b crash)
-            if echo "$crash_log" | grep -q 'FATAL EXCEPTION'; then
-              echo "$crash_log"
-              exit 1
-            fi
-            activity_state=$(adb shell dumpsys activity activities)
-            if ! echo "$activity_state" | grep -q 'app.cartoonread.dev'; then
-              echo "::error::The app is not present in the foreground activity stack."
-              echo "$activity_state"
-              adb logcat -d -v threadtime
-              exit 1
-            fi
