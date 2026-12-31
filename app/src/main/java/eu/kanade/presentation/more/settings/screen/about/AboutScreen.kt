@@ -27,8 +27,6 @@ import eu.kanade.presentation.util.rememberIs24HourSystem
 import eu.kanade.tachiyomi.BuildConfig
 import eu.kanade.tachiyomi.util.lang.toDateTimestampString
 import eu.kanade.tachiyomi.util.system.copyToClipboard
-import eu.kanade.tachiyomi.util.system.isFossBuildType
-import eu.kanade.tachiyomi.util.system.isNightlyBuildType
 import eu.kanade.tachiyomi.util.system.toast
 import eu.kanade.tachiyomi.util.system.updaterEnabled
 import kotlinx.coroutines.Dispatchers
@@ -40,7 +38,6 @@ import mihon.app.di.appGraph
 import mihon.core.navigation.LocalBackButtonVisibility
 import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.rounded.Verified
-import mihon.icons.materialsymbols.roundedfilled.Star
 import mihon.core.navigation.LocalNavigator
 import mihon.core.navigation.NewUpdateRoute
 import mihon.core.navigation.OpenSourceLicensesRoute
@@ -87,11 +84,11 @@ fun AboutScreen() {
 
             item {
                 TextPreferenceWidget(
-                    title = stringResource(MR.strings.version),
+                    title = stringResource(MR.strings.build_details),
                     // Keyed on the system 12/24h setting, which can change while the app is backgrounded.
                     // Date/time prefs only change in Appearance, which recreates this screen on return.
                     subtitle = remember(is24HourSystem) {
-                        getVersionName(buildTime = getFormattedBuildTime(context))
+                        getFormattedBuildTime(context)
                     },
                     onPreferenceClick = {
                         val deviceInfo = crashLogUtil.getDebugInfo()
@@ -145,9 +142,9 @@ fun AboutScreen() {
                     subtitle = CREATOR_NAME,
                     subtitleWidget = {
                         Icon(
-                            imageVector = MaterialSymbols.RoundedFilled.Star,
+                            imageVector = MaterialSymbols.Rounded.Verified,
                             contentDescription = stringResource(MR.strings.creator_badge_description),
-                            tint = MaterialTheme.colorScheme.tertiary,
+                            tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(18.dp),
                         )
                     },
@@ -208,42 +205,6 @@ private suspend fun checkVersion(
             logcat(LogPriority.ERROR, e)
         } finally {
             onFinish()
-        }
-    }
-}
-
-fun getVersionName(buildTime: String?): String {
-    return when {
-        BuildConfig.VERSION_NAME.endsWith("-beta") -> {
-            "(BETA) v${BuildConfig.VERSION_NAME.removeSuffix("-beta")}"
-        }
-        BuildConfig.DEBUG -> {
-            "Debug ${BuildConfig.COMMIT_SHA}".let {
-                if (buildTime != null) {
-                    "$it ($buildTime)"
-                } else {
-                    it
-                }
-            }
-        }
-        isNightlyBuildType -> {
-            "Nightly r${BuildConfig.COMMIT_COUNT}".let {
-                if (buildTime != null) {
-                    "$it (${BuildConfig.COMMIT_SHA}, $buildTime)"
-                } else {
-                    "$it (${BuildConfig.COMMIT_SHA})"
-                }
-            }
-        }
-        else -> {
-            val channel = if (isFossBuildType) "FOSS" else "Stable"
-            "$channel v${BuildConfig.VERSION_NAME}".let {
-                if (buildTime != null) {
-                    "$it ($buildTime)"
-                } else {
-                    it
-                }
-            }
         }
     }
 }
