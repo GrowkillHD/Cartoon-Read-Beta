@@ -20,6 +20,7 @@ object UiInteractionSoundPlayer {
     @Volatile private var soundId: Int = 0
 
     @Volatile private var loaded = false
+
     @Volatile private var pendingPlay = false
     private var streamId: Int = 0
 
