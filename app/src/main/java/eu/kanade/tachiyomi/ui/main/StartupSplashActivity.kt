@@ -31,6 +31,10 @@ class StartupSplashActivity : BaseActivity() {
         val launchIntent = originalIntent?.let { Intent(it) } ?: Intent(this, MainActivity::class.java)
         launchIntent.setClass(this, MainActivity::class.java)
         launchIntent.putExtra(MainActivity.EXTRA_STARTUP_SPLASH_COMPLETE, true)
+        // MainActivity finishes the original launcher instance before this activity is shown.
+        // Recreate MainActivity as the task root so its isTaskRoot guard does not immediately
+        // finish the replacement activity and leave the user at the launcher.
+        launchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
         startActivity(launchIntent)
         finish()
     }
