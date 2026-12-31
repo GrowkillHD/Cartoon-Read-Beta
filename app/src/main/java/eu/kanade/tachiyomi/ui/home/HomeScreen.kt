@@ -60,8 +60,8 @@ import soup.compose.material.motion.animation.materialFadeThroughIn
 import soup.compose.material.motion.animation.materialFadeThroughOut
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.i18n.pluralStringResource
-import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.components.material.uiInteractionSoundClick
+import tachiyomi.presentation.core.i18n.stringResource
 
 @Serializable
 sealed interface TopLevelRoute : NavKey {
