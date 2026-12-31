@@ -33,13 +33,11 @@ class ReleaseServiceImpl(
                         .newCall(GET("https://api.github.com/repos/${arguments.repository}/releases?per_page=30"))
                         .awaitSuccess()
                         .parseAs<List<GithubRelease>>()
-                        .firstOrNull { it.version.startsWith("beta2-v") }
-                        ?.let { betaRelease ->
-                            // The beta channel tag includes a channel prefix. Compare only its
-                            // semantic version (for example beta2-v1.2.0 -> v1.2.0).
-                            betaRelease.copy(version = betaRelease.version.substringAfter("-v").let { "v$it" })
-                        }
+                        // Releases are returned newest-first. Ignore non-version tags so a
+                        // malformed or unrelated release cannot block app update discovery.
+                        .firstOrNull { it.version.matches(VERSION_TAG_REGEX) }
                 } catch (e: HttpException) {
+                    // GitHub answers 404 until the repository has a release.
                     if (e.code != 404) throw e
                     null
                 }
@@ -73,6 +71,7 @@ class ReleaseServiceImpl(
     companion object {
         private const val FOSS = "foss"
         private val BUILD_TYPES = listOf(FOSS, "arm64-v8a", "armeabi-v7a", "x86_64", "x86")
+        private val VERSION_TAG_REGEX = Regex("""^v\d+\.\d+\.\d+$""")
         private val gitHubUsernameMentionRegex = """\B@([a-z0-9](?:-(?=[a-z0-9])|[a-z0-9]){0,38}(?<=[a-z0-9]))"""
             .toRegex(RegexOption.IGNORE_CASE)
     }
