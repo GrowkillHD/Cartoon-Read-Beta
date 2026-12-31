@@ -27,6 +27,8 @@ import eu.kanade.presentation.util.rememberIs24HourSystem
 import eu.kanade.tachiyomi.BuildConfig
 import eu.kanade.tachiyomi.util.lang.toDateTimestampString
 import eu.kanade.tachiyomi.util.system.copyToClipboard
+import eu.kanade.tachiyomi.util.system.isFossBuildType
+import eu.kanade.tachiyomi.util.system.isNightlyBuildType
 import eu.kanade.tachiyomi.util.system.toast
 import eu.kanade.tachiyomi.util.system.updaterEnabled
 import kotlinx.coroutines.Dispatchers
@@ -205,6 +207,43 @@ private suspend fun checkVersion(
             logcat(LogPriority.ERROR, e)
         } finally {
             onFinish()
+        }
+    }
+}
+
+
+fun getVersionName(buildTime: String?): String {
+    return when {
+        BuildConfig.VERSION_NAME.endsWith("-beta") -> {
+            "(BETA) v${BuildConfig.VERSION_NAME.removeSuffix("-beta")}"
+        }
+        BuildConfig.DEBUG -> {
+            "Debug ${BuildConfig.COMMIT_SHA}".let {
+                if (buildTime != null) {
+                    "$it ($buildTime)"
+                } else {
+                    it
+                }
+            }
+        }
+        isNightlyBuildType -> {
+            "Nightly r${BuildConfig.COMMIT_COUNT}".let {
+                if (buildTime != null) {
+                    "$it (${BuildConfig.COMMIT_SHA}, $buildTime)"
+                } else {
+                    "$it (${BuildConfig.COMMIT_SHA})"
+                }
+            }
+        }
+        else -> {
+            val channel = if (isFossBuildType) "FOSS" else "Stable"
+            "$channel v${BuildConfig.VERSION_NAME}".let {
+                if (buildTime != null) {
+                    "$it ($buildTime)"
+                } else {
+                    it
+                }
+            }
         }
     }
 }
