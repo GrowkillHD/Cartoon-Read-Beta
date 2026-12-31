@@ -20,11 +20,13 @@ import androidx.compose.ui.unit.dp
 import eu.kanade.tachiyomi.BuildConfig
 import eu.kanade.tachiyomi.R
 import mihon.icons.materialsymbols.MaterialSymbols
-import mihon.icons.materialsymbols.roundedfilled.Star
+import mihon.icons.materialsymbols.rounded.Verified
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.i18n.stringResource
 
 const val CREATOR_NAME = "GrowkillHD"
+
+fun appVersionLabel(): String = "(Beta) v${BuildConfig.VERSION_NAME.removeSuffix("-beta")}"
 
 @Composable
 fun LogoHeader(
@@ -51,7 +53,7 @@ fun LogoHeader(
                     color = MaterialTheme.colorScheme.primary,
                 )
                 Text(
-                    text = "(BETA) v${BuildConfig.VERSION_NAME.removeSuffix("-beta")}",
+                    text = appVersionLabel(),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -65,10 +67,10 @@ fun LogoHeader(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Icon(
-                        imageVector = MaterialSymbols.RoundedFilled.Star,
+                        imageVector = MaterialSymbols.Rounded.Verified,
                         contentDescription = stringResource(MR.strings.creator_badge_description),
-                        tint = MaterialTheme.colorScheme.tertiary,
-                        modifier = Modifier.size(16.dp),
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(18.dp),
                     )
                 }
             }
