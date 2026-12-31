@@ -24,6 +24,9 @@ class BaselineProfileGenerator {
             pressHome()
             startActivityAndWait()
 
+            device.waitAndClick(By.text("Library"))
+            device.waitForIdle()
+
             device.waitAndClick(By.text("Updates"))
             device.waitForIdle()
 
