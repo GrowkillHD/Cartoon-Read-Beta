@@ -72,25 +72,7 @@ jobs:
           profile: pixel_2
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot -wipe-data -no-metrics
-          script: |
-            set -eu
-            ./gradlew --no-daemon :app:assembleDebug
-            adb install -r app/build/outputs/apk/debug/app-x86_64-debug.apk
-            adb shell pm clear app.cartoonread.dev
-            adb logcat -c
-            adb shell monkey -p app.cartoonread.dev -c android.intent.category.LAUNCHER 1
-
-            started=false
-            for attempt in $(seq 1 45); do
-              if adb shell pidof app.cartoonread.dev | tr -d '\r' | grep -q '[0-9]'; then
-                started=true
-                break
-              fi
-              sleep 1
-            done
-            if [ "$started" != true ]; then
-              echo "::error::The app did not stay running after clearing its data."
-              adb logcat -d -v threadtime
+          script: bash .github/scripts/verify-clean-data-startup.sh
               exit 1
             fi
 
