@@ -5,8 +5,8 @@ import android.media.AudioAttributes
 import android.media.SoundPool
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
-import kotlin.random.Random
 import tachiyomi.presentation.core.R
+import kotlin.random.Random
 
 /** Enables short acknowledgement sounds for clickable Material surfaces. */
 val LocalUiInteractionSoundsEnabled = androidx.compose.runtime.compositionLocalOf { false }
