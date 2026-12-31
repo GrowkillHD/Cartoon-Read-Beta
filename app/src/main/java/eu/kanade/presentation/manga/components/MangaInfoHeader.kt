@@ -176,6 +176,7 @@ fun MangaInfoBox(
                 MangaAndSourceTitlesLarge(
                     appBarPadding = appBarPadding,
                     manga = manga,
+                    categories = categories,
                     source = source,
                     sourceName = sourceName,
                     isStubSource = isStubSource,
@@ -363,6 +364,7 @@ fun ExpandableMangaDescription(
 private fun MangaAndSourceTitlesLarge(
     appBarPadding: Dp,
     manga: Manga,
+    categories: List<Category>,
     source: Source,
     sourceName: String,
     isStubSource: Boolean,
@@ -407,6 +409,7 @@ private fun MangaAndSourceTitlesLarge(
 private fun MangaAndSourceTitlesSmall(
     appBarPadding: Dp,
     manga: Manga,
+    categories: List<Category>,
     source: Source,
     sourceName: String,
     isStubSource: Boolean,
