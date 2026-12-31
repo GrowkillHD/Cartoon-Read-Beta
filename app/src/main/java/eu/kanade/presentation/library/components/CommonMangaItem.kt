@@ -4,7 +4,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.aspectRatio
@@ -125,6 +124,7 @@ fun MangaCompactGridItem(
 private fun BoxScope.CoverTextOverlay(
     title: String,
     onClickContinueReading: (() -> Unit)? = null,
+    maxLines: Int = 3,
 ) {
     Box(
         modifier = Modifier
@@ -158,7 +158,7 @@ private fun BoxScope.CoverTextOverlay(
                 ),
             ),
             minLines = 1,
-            maxLines = 3,
+            maxLines = maxLines,
         )
         if (onClickContinueReading != null) {
             ContinueReadingButton(
@@ -195,39 +195,25 @@ fun MangaComfortableGridItem(
         onClick = onClick,
         onLongClick = onLongClick,
     ) {
-        Column {
-            MangaGridCover(
-                cover = {
-                    MangaCover.Book(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .alpha(if (isSelected) GRID_SELECTED_COVER_ALPHA else coverAlpha),
-                        data = coverData,
-                    )
-                },
-                badgesStart = coverBadgeStart,
-                badgesEnd = coverBadgeEnd,
-                content = {
-                    if (onClickContinueReading != null) {
-                        ContinueReadingButton(
-                            size = ContinueReadingButtonSizeLarge,
-                            iconSize = ContinueReadingButtonIconSizeLarge,
-                            onClick = onClickContinueReading,
-                            modifier = Modifier
-                                .padding(ContinueReadingButtonGridPadding)
-                                .align(Alignment.BottomEnd),
-                        )
-                    }
-                },
-            )
-            GridItemTitle(
-                modifier = Modifier.padding(4.dp),
-                title = title,
-                style = MaterialTheme.typography.titleSmall,
-                minLines = 2,
-                maxLines = titleMaxLines,
-            )
-        }
+        MangaGridCover(
+            cover = {
+                MangaCover.Book(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .alpha(if (isSelected) GRID_SELECTED_COVER_ALPHA else coverAlpha),
+                    data = coverData,
+                )
+            },
+            badgesStart = coverBadgeStart,
+            badgesEnd = coverBadgeEnd,
+            content = {
+                CoverTextOverlay(
+                    title = title,
+                    onClickContinueReading = onClickContinueReading,
+                    maxLines = titleMaxLines,
+                )
+            },
+        )
     }
 }
 
