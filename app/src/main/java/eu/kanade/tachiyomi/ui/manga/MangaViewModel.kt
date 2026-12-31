@@ -225,14 +225,22 @@ class MangaViewModel(
             emitAll(getMangaAndChapters.subscribe(mangaId, applyScanlatorFilter = true))
         }
             .distinctUntilChanged(),
+        getCategories.subscribe(mangaId).distinctUntilChanged(),
         downloadCache.changes.pausedWhileUnsubscribed(),
         downloadManager.queueState.pausedWhileUnsubscribed(),
-    ) { (manga, chapters), _, _ ->
+    ) { (manga, chapters), categories, _, _ ->
         val source = sourceManager.getOrStub(manga.source)
         MangaAndChapters(
             manga = manga,
             source = source,
             sourceName = source.getNameForMangaInfo(sourcePreferences),
+            categories = categories.ifEmpty {
+                if (manga.favorite) {
+                    listOf(Category(id = Category.UNCATEGORIZED_ID, name = "", order = -1L, flags = 0L))
+                } else {
+                    emptyList()
+                }
+            },
             chapters = chapters.toChapterListItems(manga),
         )
     }
@@ -276,6 +284,7 @@ class MangaViewModel(
             manga = mangaAndChapters.manga,
             source = mangaAndChapters.source,
             sourceName = mangaAndChapters.sourceName,
+            categories = mangaAndChapters.categories,
             isFromSource = isFromSource,
             chapters = mangaAndChapters.chapters.map { item ->
                 val downloadState = downloads[item.id]
@@ -1126,6 +1135,7 @@ class MangaViewModel(
         val manga: Manga,
         val source: Source,
         val sourceName: String,
+        val categories: List<Category>,
         val chapters: List<ChapterList.Item>,
     )
 
@@ -1138,6 +1148,7 @@ class MangaViewModel(
             val manga: Manga,
             val source: Source,
             val sourceName: String,
+            val categories: List<Category>,
             val isFromSource: Boolean,
             val chapters: List<ChapterList.Item>,
             val availableScanlators: Set<String>,
