@@ -72,7 +72,7 @@ class ReleaseServiceImpl(
     companion object {
         private const val FOSS = "foss"
         private val BUILD_TYPES = listOf(FOSS, "arm64-v8a", "armeabi-v7a", "x86_64", "x86")
-        private val VERSION_TAG_REGEX = Regex("""^v\d+\.\d+\.\d+$""")
+        private val VERSION_TAG_REGEX = Regex("""^(?:beta2-)?v\d+\.\d+\.\d+$""")
         private val gitHubUsernameMentionRegex = """\B@([a-z0-9](?:-(?=[a-z0-9])|[a-z0-9]){0,38}(?<=[a-z0-9]))"""
             .toRegex(RegexOption.IGNORE_CASE)
     }
