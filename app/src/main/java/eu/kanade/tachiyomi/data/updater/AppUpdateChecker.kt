@@ -40,8 +40,9 @@ val GITHUB_REPO: String by lazy {
     if (isNightlyBuildType) {
         "mihonapp/mihon-preview"
     } else {
-        // The code repository is private, so releases are published to this public one.
-        "GrowkillHD/Cartoon-Read-Beta"
+        // Keep the original public release repository as the compatibility channel.
+        // Older Cartoon Read installations are hard-coded to this repository.
+        "GrowkillHD/Cartoon-Read-Releases"
     }
 }
 
