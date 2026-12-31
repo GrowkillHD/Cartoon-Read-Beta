@@ -40,9 +40,12 @@ val GITHUB_REPO: String by lazy {
     if (isNightlyBuildType) {
         "mihonapp/mihon-preview"
     } else {
-        // Keep the original public release repository as the compatibility channel.
-        // Older Cartoon Read installations are hard-coded to this repository.
-        "GrowkillHD/Cartoon-Read-Releases"
+        // Beta 2 and official builds must never share a release channel.
+        if (BuildConfig.APPLICATION_ID.endsWith(".beta2")) {
+            "GrowkillHD/Cartoon-Read-Beta"
+        } else {
+            "GrowkillHD/Cartoon-Read-Releases"
+        }
     }
 }
 
