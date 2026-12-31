@@ -37,6 +37,9 @@ jobs:
       - name: Run full project checks
         run: ./gradlew check
 
+      - name: Compile frame timing benchmark
+        run: ./gradlew --no-daemon :baseline-profile:compileBenchmarkReleaseAndroidTestKotlin
+
   clean-data-startup:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
