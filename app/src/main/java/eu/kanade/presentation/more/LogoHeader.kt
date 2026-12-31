@@ -1,6 +1,7 @@
 package eu.kanade.presentation.more
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -31,6 +32,7 @@ fun appVersionLabel(): String = "(Beta) v${BuildConfig.VERSION_NAME.removeSuffix
 @Composable
 fun LogoHeader(
     iconPadding: PaddingValues = PaddingValues(),
+    onCreatorClick: (() -> Unit)? = null,
 ) {
     Column(
         modifier = Modifier.fillMaxWidth(),
@@ -58,6 +60,7 @@ fun LogoHeader(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Row(
+                    modifier = if (onCreatorClick != null) Modifier.clickable(onClick = onCreatorClick) else Modifier,
                     horizontalArrangement = Arrangement.spacedBy(4.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
