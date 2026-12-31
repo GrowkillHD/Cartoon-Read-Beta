@@ -80,6 +80,8 @@ jobs:
             "$apksigner_path" verify --verbose --print-certs "$source"
             cp "$source" "dist/CartoonRead-Beta2-${version}-${abi}.apk"
           done
+          cp app/build/outputs/apk/release/app-universal-release.apk \
+            "dist/Cartoon-Read-Beta-v${version_name}.apk"
           echo "Verified signed APKs for version ${version} (code ${version_code})."
 
       - name: Upload APK files as a workflow artifact
