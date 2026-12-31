@@ -60,6 +60,8 @@ class DownloadWorker(context: Context, workerParams: WorkerParameters) : Corouti
     }
 
     override suspend fun doWork(): Result {
+        downloader.awaitQueueRestored()
+
         var networkIssue = networkIssue()
         if (networkIssue != null) {
             downloader.stop(networkIssue)
@@ -103,7 +105,7 @@ class DownloadWorker(context: Context, workerParams: WorkerParameters) : Corouti
                 .addTag(TAG)
                 .build()
             WorkManager.getInstance(context)
-                .enqueueUniqueWork(TAG, ExistingWorkPolicy.REPLACE, request)
+                .enqueueUniqueWork(TAG, ExistingWorkPolicy.KEEP, request)
         }
 
         fun isRunningFlow(context: Context): Flow<Boolean> {
