@@ -63,7 +63,9 @@ fun TabbedDialog(
                     tabTitles.fastForEachIndexed { index, tab ->
                         Tab(
                             selected = pagerState.currentPage == index,
-                            onClick = uiInteractionSoundClick { scope.launch { pagerState.animateScrollToPage(index) } },
+                            onClick = uiInteractionSoundClick {
+                                scope.launch { pagerState.animateScrollToPage(index) }
+                            },
                             text = { TabText(text = tab) },
                             unselectedContentColor = MaterialTheme.colorScheme.onSurface,
                         )
