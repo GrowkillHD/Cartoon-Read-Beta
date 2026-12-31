@@ -73,7 +73,7 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot -wipe-data -no-metrics
           script: |
-            set -euo pipefail
+            set -eu
             ./gradlew --no-daemon :app:assembleDebug
             adb install -r app/build/outputs/apk/debug/app-x86_64-debug.apk
             adb shell pm clear app.cartoonread.dev
