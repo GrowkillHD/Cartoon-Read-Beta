@@ -84,7 +84,7 @@ internal fun BasePreferenceWidget(
                 ) {
                     if (!title.isNullOrBlank()) {
                         Text(
-                            modifier = Modifier.weight(1f),
+                            modifier = Modifier.weight(1f, fill = titleWidget == null),
                             text = title,
                             overflow = TextOverflow.Ellipsis,
                             maxLines = 2,

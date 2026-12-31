@@ -474,7 +474,11 @@ private fun ColumnScope.MangaContentInfo(
     val context = LocalContext.current
     FlowRow(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = if (textAlign == TextAlign.Center) {
+            Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)
+        } else {
+            Arrangement.spacedBy(8.dp)
+        },
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         Text(

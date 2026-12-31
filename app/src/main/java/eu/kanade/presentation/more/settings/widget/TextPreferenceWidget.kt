@@ -49,7 +49,7 @@ fun TextPreferenceWidget(
                     if (!subtitle.isNullOrBlank()) {
                         Text(
                             text = subtitle,
-                            modifier = Modifier.weight(1f).secondaryItemAlpha(),
+                            modifier = Modifier.weight(1f, fill = subtitleWidget == null).secondaryItemAlpha(),
                             style = MaterialTheme.typography.bodySmall,
                             maxLines = 10,
                         )
