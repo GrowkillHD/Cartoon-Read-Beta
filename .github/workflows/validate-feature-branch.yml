@@ -38,7 +38,7 @@ jobs:
         run: ./gradlew check
 
       - name: Compile frame timing benchmark
-        run: ./gradlew --no-daemon :baseline-profile:compileBenchmarkReleaseAndroidTestKotlin
+        run: ./gradlew --no-daemon :baseline-profile:compileBenchmarkReleaseKotlin
 
   clean-data-startup:
     runs-on: ubuntu-24.04
