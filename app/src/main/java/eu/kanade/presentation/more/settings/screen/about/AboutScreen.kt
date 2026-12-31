@@ -195,7 +195,6 @@ private suspend fun checkVersion(
     }
 }
 
-
 fun getVersionName(buildTime: String?): String {
     return when {
         BuildConfig.VERSION_NAME.endsWith("-beta") -> {
