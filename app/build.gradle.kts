@@ -33,8 +33,8 @@ android {
     defaultConfig {
         applicationId = "app.cartoonread"
 
-        versionCode = 44
-        versionName = "1.2.1"
+        versionCode = 45
+        versionName = "1.2.2"
 
         buildConfigField("boolean", "TELEMETRY_INCLUDED", "${Config.includeTelemetry}")
         buildConfigField("boolean", "UPDATER_ENABLED", "${Config.enableUpdater}")
