@@ -41,7 +41,7 @@ val GITHUB_REPO: String by lazy {
         "mihonapp/mihon-preview"
     } else {
         // The code repository is private, so releases are published to this public one.
-        "GrowkillHD/Cartoon-Read-Releases"
+        "GrowkillHD/Cartoon-Read-Beta"
     }
 }
 
