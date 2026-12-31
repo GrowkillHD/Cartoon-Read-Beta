@@ -119,10 +119,24 @@ class Downloader(
     @Volatile
     var isPaused: Boolean = false
 
+    private val queueRestore = CompletableDeferred<Unit>()
+
     init {
         scope.launch(Dispatchers.Main, CoroutineStart.UNDISPATCHED) {
-            addAllToQueue(withContext(Dispatchers.IO) { store.restore() })
+            try {
+                addAllToQueue(withContext(Dispatchers.IO) { store.restore() })
+            } finally {
+                queueRestore.complete(Unit)
+            }
         }
+    }
+
+    /**
+     * Waits until persisted downloads have been restored before a worker inspects the queue.
+     * This prevents a newly scheduled worker from observing an empty, not-yet-restored queue.
+     */
+    suspend fun awaitQueueRestored() {
+        queueRestore.await()
     }
 
     /**
