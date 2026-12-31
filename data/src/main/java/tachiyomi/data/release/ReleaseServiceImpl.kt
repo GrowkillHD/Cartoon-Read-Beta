@@ -47,7 +47,8 @@ class ReleaseServiceImpl(
         val downloadLink = getDownloadLink(release = release, isFoss = arguments.isFoss) ?: return null
 
         return Release(
-            version = release.version,
+            // Beta 2 tags are prefixed for channel separation; compare the semantic version only.
+            version = release.version.removePrefix("beta2-"),
             info = release.info.substringBeforeLast("<!-->").replace(gitHubUsernameMentionRegex) { mention ->
                 "[${mention.value}](https://github.com/${mention.value.substring(1)})"
             },
