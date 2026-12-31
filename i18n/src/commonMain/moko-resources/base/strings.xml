@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">Cartoon Read</string>
-    <string name="startup_splash_brand">Cartoon Read</string>
+    <string name="app_name" translatable="false">Cartoon Read Beta v1.2.0</string>
+    <string name="startup_splash_brand">Cartoon Read Beta v1.2.0</string>
 
     <!-- Generic strings -->
     <string name="on">On</string>
@@ -39,6 +39,7 @@
     <string name="label_help">Help</string>
     <string name="label_support_us">Support Us</string>
     <string name="label_default">Default</string>
+    <string name="label_uncategorized">Uncategorized</string>
     <string name="label_warning">Warning</string>
     <string name="label_auto">Auto</string>
 
@@ -222,6 +223,8 @@
     <string name="about_creator">Creator</string>
     <string name="about_based_on_mihon">Based on Mihon</string>
     <string name="about_based_on_mihon_summary">Open source, Apache License 2.0. Not affiliated with the Mihon team.</string>
+    <string name="creator_badge_description">Creator badge</string>
+    <string name="verified_badge_description">Verified badge</string>
 
     <string name="pref_appearance_summary">Theme, date &amp; time format</string>
     <string name="pref_library_summary">Categories, global update, chapter swipe</string>

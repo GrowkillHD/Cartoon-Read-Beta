@@ -6,6 +6,8 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -35,6 +37,9 @@ import kotlinx.coroutines.withContext
 import kotlinx.datetime.toLocalDateTime
 import logcat.LogPriority
 import mihon.app.di.appGraph
+import mihon.icons.materialsymbols.MaterialSymbols
+import mihon.icons.materialsymbols.rounded.Verified
+import mihon.icons.materialsymbols.roundedfilled.Star
 import mihon.core.navigation.LocalBackButtonVisibility
 import mihon.core.navigation.LocalNavigator
 import mihon.core.navigation.NewUpdateRoute
@@ -138,6 +143,14 @@ fun AboutScreen() {
                 TextPreferenceWidget(
                     title = stringResource(MR.strings.about_creator),
                     subtitle = CREATOR_NAME,
+                    subtitleWidget = {
+                        Icon(
+                            imageVector = MaterialSymbols.RoundedFilled.Star,
+                            contentDescription = stringResource(MR.strings.creator_badge_description),
+                            tint = MaterialTheme.colorScheme.tertiary,
+                            modifier = Modifier.size(18.dp),
+                        )
+                    },
                     onPreferenceClick = { uriHandler.openUri("https://github.com/GrowkillHD") },
                 )
             }
@@ -152,6 +165,14 @@ fun AboutScreen() {
             item {
                 TextPreferenceWidget(
                     title = stringResource(MR.strings.about_based_on_mihon),
+                    titleWidget = {
+                        Icon(
+                            imageVector = MaterialSymbols.Rounded.Verified,
+                            contentDescription = stringResource(MR.strings.verified_badge_description),
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(18.dp),
+                        )
+                    },
                     subtitle = stringResource(MR.strings.about_based_on_mihon_summary),
                     onPreferenceClick = { uriHandler.openUri("https://github.com/mihonapp/mihon") },
                 )
@@ -193,6 +214,9 @@ private suspend fun checkVersion(
 
 fun getVersionName(buildTime: String?): String {
     return when {
+        BuildConfig.VERSION_NAME.endsWith("-beta") -> {
+            "(BETA) v${BuildConfig.VERSION_NAME.removeSuffix("-beta")}"
+        }
         BuildConfig.DEBUG -> {
             "Debug ${BuildConfig.COMMIT_SHA}".let {
                 if (buildTime != null) {

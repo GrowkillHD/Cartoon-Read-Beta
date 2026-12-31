@@ -27,6 +27,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import eu.kanade.tachiyomi.BuildConfig
 import eu.kanade.tachiyomi.R
 import kotlinx.coroutines.delay
 import tachiyomi.i18n.MR
@@ -77,6 +78,13 @@ fun StartupSplashScreen(onFinished: () -> Unit) {
                 text = stringResource(MR.strings.startup_splash_brand),
                 style = MaterialTheme.typography.headlineLarge,
                 color = MaterialTheme.colorScheme.primary,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.graphicsLayer { alpha = fade.value },
+            )
+            Text(
+                text = "(BETA) v${BuildConfig.VERSION_NAME.removeSuffix("-beta")}",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.graphicsLayer { alpha = fade.value },
             )

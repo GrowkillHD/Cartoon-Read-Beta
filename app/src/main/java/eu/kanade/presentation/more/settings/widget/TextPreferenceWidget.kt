@@ -1,12 +1,16 @@
 package eu.kanade.presentation.more.settings.widget
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -21,6 +25,8 @@ fun TextPreferenceWidget(
     modifier: Modifier = Modifier,
     title: String? = null,
     subtitle: String? = null,
+    titleWidget: @Composable (() -> Unit)? = null,
+    subtitleWidget: @Composable (() -> Unit)? = null,
     icon: ImageVector? = null,
     iconTint: Color = MaterialTheme.colorScheme.primary,
     widget: @Composable (() -> Unit)? = null,
@@ -30,16 +36,26 @@ fun TextPreferenceWidget(
     BasePreferenceWidget(
         modifier = modifier,
         title = title,
-        subcomponent = if (!subtitle.isNullOrBlank()) {
+        titleWidget = titleWidget,
+        subcomponent = if (!subtitle.isNullOrBlank() || subtitleWidget != null) {
             {
-                Text(
-                    text = subtitle,
+                Row(
                     modifier = Modifier
-                        .padding(horizontal = PrefsHorizontalPadding)
-                        .secondaryItemAlpha(),
-                    style = MaterialTheme.typography.bodySmall,
-                    maxLines = 10,
-                )
+                        .fillMaxWidth()
+                        .padding(horizontal = PrefsHorizontalPadding),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    if (!subtitle.isNullOrBlank()) {
+                        Text(
+                            text = subtitle,
+                            modifier = Modifier.weight(1f).secondaryItemAlpha(),
+                            style = MaterialTheme.typography.bodySmall,
+                            maxLines = 10,
+                        )
+                    }
+                    subtitleWidget?.invoke()
+                }
             }
         } else {
             null
