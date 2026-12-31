@@ -118,7 +118,7 @@ fun MangaCompactGridItem(
 }
 
 /**
- * Title overlay for [MangaCompactGridItem]
+ * Shared title overlay for grid items.
  */
 @Composable
 private fun BoxScope.CoverTextOverlay(
@@ -175,7 +175,7 @@ private fun BoxScope.CoverTextOverlay(
 }
 
 /**
- * Layout of grid list item with title below the cover.
+ * Layout of grid list item with the title overlaid on the cover.
  */
 @Composable
 fun MangaComfortableGridItem(

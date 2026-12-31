@@ -5,22 +5,24 @@ import android.media.AudioAttributes
 import android.media.SoundPool
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
-import kotlin.random.Random
 import tachiyomi.presentation.core.R
 
 /** Enables short acknowledgement sounds for clickable Material surfaces. */
 val LocalUiInteractionSoundsEnabled = androidx.compose.runtime.compositionLocalOf { false }
 
-/** Process-scoped UI tap sounds. One stream is reused and the sample varies between taps. */
+/**
+ * Process-scoped UI tap sound. One stream is reused and stopped before the next tap,
+ * avoiding overlapping tones and per-click player allocation.
+ */
 object UiInteractionSoundPlayer {
     @Volatile private var pool: SoundPool? = null
 
-    private val soundIds = IntArray(3)
-    private val loadedSoundIds = mutableSetOf<Int>()
+    @Volatile private var soundId: Int = 0
 
-    private var previousSoundId: Int = 0
+    @Volatile private var loaded = false
+
+    @Volatile private var pendingPlay = false
     private var streamId: Int = 0
-    private var pendingPlay = false
 
     @Synchronized
     private fun ensureLoaded(context: Context) {
@@ -36,17 +38,17 @@ object UiInteractionSoundPlayer {
         pool = soundPool
         soundPool.setOnLoadCompleteListener { callbackPool, sampleId, status ->
             synchronized(this) {
-                if (pool !== callbackPool) return@synchronized
-                if (status == 0) loadedSoundIds.add(sampleId)
-                if (pendingPlay && loadedSoundIds.isNotEmpty()) {
-                    pendingPlay = false
-                    playRandomLoaded(callbackPool)
+                // The load callback can race with load() returning its sample ID.
+                if (pool === callbackPool && (soundId == 0 || sampleId == soundId)) {
+                    loaded = status == 0
+                    if (loaded && pendingPlay) {
+                        pendingPlay = false
+                        playLoaded(callbackPool, sampleId)
+                    }
                 }
             }
         }
-        soundIds[0] = soundPool.load(context.applicationContext, R.raw.ui_tap, 1)
-        soundIds[1] = soundPool.load(context.applicationContext, R.raw.ui_tap_2, 1)
-        soundIds[2] = soundPool.load(context.applicationContext, R.raw.ui_tap_3, 1)
+        soundId = soundPool.load(context.applicationContext, R.raw.ui_tap, 1)
     }
 
     fun preload(context: Context) {
@@ -57,42 +59,26 @@ object UiInteractionSoundPlayer {
     fun play(context: Context) {
         ensureLoaded(context)
         val soundPool = pool ?: return
-        if (availableSoundIds().isEmpty()) {
-            // Keep the first tap instead of silently dropping it while the WAV files load.
+        if (!loaded) {
+            // Keep the first tap instead of silently dropping it while the WAV loads.
             pendingPlay = true
             return
         }
-        playRandomLoaded(soundPool)
+        playLoaded(soundPool, soundId)
     }
 
-    private fun availableSoundIds(): List<Int> =
-        soundIds.filter { it != 0 && it in loadedSoundIds }
-
-    private fun playRandomLoaded(soundPool: SoundPool) {
-        val available = availableSoundIds()
-        if (available.isEmpty()) {
-            pendingPlay = true
-            return
-        }
-        val candidates = if (available.size > 1) {
-            available.filterNot { it == previousSoundId }
-        } else {
-            available
-        }
-        val sampleId = candidates[Random.nextInt(candidates.size)]
+    private fun playLoaded(soundPool: SoundPool, sampleId: Int) {
         if (streamId != 0) soundPool.stop(streamId)
         streamId = soundPool.play(sampleId, 0.55f, 0.55f, 1, 0, 1f)
-        previousSoundId = sampleId
     }
 
     @Synchronized
     fun release() {
         pool?.release()
         pool = null
-        soundIds.fill(0)
-        loadedSoundIds.clear()
-        previousSoundId = 0
+        soundId = 0
         streamId = 0
+        loaded = false
         pendingPlay = false
     }
 }
