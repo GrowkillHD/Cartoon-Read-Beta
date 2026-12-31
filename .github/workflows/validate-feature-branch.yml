@@ -56,7 +56,7 @@ jobs:
       - name: Verify startup after clearing app data
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 35
+          api-level: 34
           target: google_apis
           arch: x86_64
           profile: pixel_2
@@ -78,12 +78,27 @@ jobs:
               fi
               sleep 1
             done
-            test "$started" = true
-
-            sleep 15
-            adb shell pidof app.cartoonread.dev
-            if adb logcat -d -b crash | grep -q 'FATAL EXCEPTION'; then
-              adb logcat -d -b crash
+            if [ "$started" != true ]; then
+              echo "::error::The app did not stay running after clearing its data."
+              adb logcat -d -v threadtime
               exit 1
             fi
-            adb shell dumpsys activity activities | grep -q 'app.cartoonread.dev'
+
+            sleep 15
+            if ! adb shell pidof app.cartoonread.dev; then
+              echo "::error::The app exited after its first clean-data launch."
+              adb logcat -d -v threadtime
+              exit 1
+            fi
+            crash_log=$(adb logcat -d -b crash)
+            if echo "$crash_log" | grep -q 'FATAL EXCEPTION'; then
+              echo "$crash_log"
+              exit 1
+            fi
+            activity_state=$(adb shell dumpsys activity activities)
+            if ! echo "$activity_state" | grep -q 'app.cartoonread.dev'; then
+              echo "::error::The app is not present in the foreground activity stack."
+              echo "$activity_state"
+              adb logcat -d -v threadtime
+              exit 1
+            fi
